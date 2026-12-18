@@ -1,0 +1,13 @@
+const cacheName='dankezo-thuong-pages-4'
+const files=['./','index.html','pages.css','quyen-rieng-tu.html','dieu-khoan.html','lien-he.html','thu-tuc.html','calendar.css','calendar.js','plus.css','plus.js','online.js','camera.js','icons.js','app.js','dates.js','actions.js','style.css','app.webmanifest','sky.webp','latin.woff2','latin-ext.woff2','vietnamese.woff2',...['me','her','gift','person','like','hate','logo','place','cake','icon192','icon512'].map(n=>n+'.png')]
+self.addEventListener('install',event=>event.waitUntil(caches.open(cacheName).then(c=>c.addAll(files)).then(()=>self.skipWaiting())))
+self.addEventListener('activate',event=>event.waitUntil((async()=>{for(let k of await caches.keys())if(k.startsWith('dankezo-thuong-pages-')&&k!==cacheName)await caches.delete(k);await self.clients.claim()})()))
+self.addEventListener('fetch',event=>{
+ const url=new URL(event.request.url)
+ if(event.request.method!=='GET'||url.origin!==location.origin||!files.some(n=>new URL(n,self.registration.scope).href===url.href))return
+ event.respondWith(fetch(event.request).then(async r=>{
+ if(r.ok&&!r.redirected){const c=await caches.open(cacheName);await c.put(event.request,r.clone())}
+ return r
+ }).catch(()=>caches.match(event.request)))
+})
+self.addEventListener('notificationclick',e=>{e.notification.close();e.waitUntil(self.clients.openWindow('./'))})

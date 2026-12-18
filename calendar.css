@@ -1,0 +1,41 @@
+.grid button.hasItem{gap:2px}
+.grid .dayStamp{position:static;align-items:center;display:inline-flex;gap:0;color:var(--ink)}
+.dayStamp svg{stroke-width:2.5}
+.dayStamp em{font-weight:900;font-style:normal;font-size:.73rem}
+.grid button:not(.rose).chosen .dayStamp{color:white}
+.grid button.rose{background:color-mix(in srgb,#ff76ab var(--rose),white);color:#751639}
+.grid button.rose.predicted{border:1px dashed #cf4577}
+.grid button.rose.chosen,.grid button.rose.now{box-shadow:inset 0 0 0 2px #2273f6}
+.grid button.rose .dayStamp{color:#7d183e}
+.grid .hasItem:not(.chosen,.rose){background:#f0f6ff}
+.grid .hasItem:not(.chosen,.rose) .dayStamp{color:color-mix(in srgb,var(--ink),#132642 18%)}
+.grid .dim.hasItem,.grid .dim.rose{opacity:.8}
+.miniMonth .grid button{padding:0}
+.cycleLegend,.cycleLegend span,.dayActions,.periodText,.peekRow{display:flex;align-items:center}
+.cycleLegend{font-size:.85rem;gap:12px;flex-wrap:wrap;margin-top:12px;color:#536984}
+.cycleLegend span{gap:5px}
+.cycleLegend i{width:18px;height:15px;border-radius:5px;background:#ff99bf}
+.cycleLegend span+span i{background:#ffe3ee;border:1px dashed #c84c7a}
+.cycleLegend button{margin-left:auto}
+.peekRow,.periodText{gap:10px;width:100%;text-align:left;padding:12px 0;justify-content:flex-start}
+.peekRow+.peekRow{border-top:1px solid #e6eef9}
+.peekRow .square{width:39px;height:39px;border-radius:13px}
+.peekRow .info :is(b,small){white-space:pre-line;overflow-wrap:anywhere}
+.peekRow .info b{font-size:1rem}
+.peekRow .info small{font-size:.9rem;line-height:1.4}
+.periodText{color:#a12658;background:#ffedf5;padding:10px;border-radius:14px;font-size:.93rem}
+.dayActions{gap:10px;margin-top:16px}
+.dayActions button{flex:1;padding:11px 7px}
+.dayHover{position:fixed;pointer-events:none;background:#fff;padding:15px 17px;border-radius:19px;border:1px solid #d7e7fd;box-shadow:0 12px 42px #16467530;width:min(306px,90vw);max-height:45vh;overflow:hidden;z-index:400;color:#183e6a}
+.dayHover>b{display:block;font-size:.93rem;color:#1471f8;margin-bottom:6px}
+.dayHover .peekRow{padding:6px 0}
+.dayHover .peekRow small,.schedule .peekRow small,.detailSheet .peekRow small{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.freeDay{font-size:.93rem;padding:8px 0}
+@media(max-width:600px){
+ .grid .hasItem{flex-direction:column;line-height:1;gap:0;padding:2px}
+ .grid .dayStamp svg{width:13px;height:13px}
+ .miniMonth .grid button.hasItem{flex-direction:row;gap:1px}
+ .miniMonth .grid button.hasItem svg{width:12px;height:12px}
+ .miniMonth .dayStamp em{display:none}
+ .cycleLegend{font-size:.78rem;gap:7px}
+}

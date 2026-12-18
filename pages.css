@@ -1,0 +1,18 @@
+.policyLinks,.policyMenu{display:flex;flex-direction:column;align-items:center;gap:9px;text-align:center}
+.policyLinks{color:#56708e;padding:25px 16px 50px;border-top:1px solid #dce9fa;font-size:.93rem}
+.policyLinks div,.paperNav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 21px}
+.policyMenu{align-items:stretch;text-align:left}
+.policyMenu a{padding:14px;border-radius:15px;background:#eff7ff}
+.paper{width:min(810px,93%);margin:25px auto;padding:clamp(18px,4vw,43px);background:white;border-radius:25px;box-shadow:var(--shadow)}
+.paper p,.paper li{color:#375777;line-height:1.7;font-weight:650;overflow-wrap:anywhere}
+.paper p{margin:12px 0}
+.paper h2{font-size:1.24rem;margin:28px 0 10px}
+.paper h1{margin:24px 0 10px}
+.paper a{text-decoration:underline;text-underline-offset:3px;color:#0861cc}
+.paper .brand{text-decoration:none;display:flex;align-items:center}
+.paper .hint{font-size:1rem;margin:20px 0!important}
+.paperNav{margin:16px auto 0;padding:20px 0;border-top:1px solid #dce9fa;font-size:.95rem}
+.geo .check{font-size:.87rem}
+@media(max-width:790px){.policyLinks{padding-bottom:calc(114px + env(safe-area-inset-bottom))}main{padding-bottom:12px}.paper{margin:12px auto}}
+.demoInfo{display:flex;justify-content:center;flex-wrap:wrap;text-align:center;align-items:center;padding:7px 12px;gap:8px;background:#e0efff;color:#354f72;font-size:.87rem}
+.demoInfo a{color:#055bbf}
