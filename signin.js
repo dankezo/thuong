@@ -10,7 +10,7 @@ const sample='<div class="sample"><img alt="" src="boy3.webp"><div><b>Minh · T�
 const action=(a,t)=>button(a,t,'primary')
 const back=a=>button(a,svg('chevron-left')+' Quay lại','back')
 const guest='<a class="guest" href="./">Tiếp tục không đăng nhập</a>'
-const home='<a class="primary" href="./">Mở sổ trên máy</a>'
+const home='<a class="primary" href="./">Vào Thương</a>'
 let demo={linked:[],active:false},otp,expires,failures=0,timer,pending,oldPin,returnTo
 try{const existing=JSON.parse(sessionStorage.getItem(storageKey));if(existing&&Array.isArray(existing.linked))demo=existing}catch{}
 function save(){try{sessionStorage.setItem(storageKey,JSON.stringify(demo))}catch{}}
@@ -21,7 +21,7 @@ function view(title,desc,body,prev=''){
 }
 function start(){
  otp=null;pending=null;oldPin=null
- view('Chào bạn đến với Thương','Chọn cách mở sổ tay của hai đứa.',
+ view('Chào mừng đến với Thương','Đăng nhập thử hoặc tiếp tục với tư cách khách.',
  '<div class="mailField">'+svg('mail')+'<span>'+identity+'</span><small>Email mẫu</small></div>'+
  action('otp','Nhận mã đăng nhập thử')+
  (demo.pin?button('unlock','Mở bằng mã thử đã đặt'):'')+
@@ -72,13 +72,13 @@ function success(method){
 function settings(){
  if(!demo.active)return start()
  view('Cài đặt đăng nhập','Thay đổi cách mở tài khoản mẫu trong thẻ này.',sample+
- '<div class="row">'+svg('key-round')+'<span>Mã mở sổ thử</span>'+button(demo.pin?'change':'newPin',demo.pin?'Đổi mã':'Tạo mã')+'</div>'+
+ '<div class="row">'+svg('key-round')+'<span>Mã PIN thử</span>'+button(demo.pin?'change':'newPin',demo.pin?'Đổi mã':'Tạo mã')+'</div>'+
  Object.entries(providers).map(([p,label])=>'<div class="row">'+logo(p)+'<span>'+label+'</span>'+(demo.linked.includes(p)?button('unlink:'+p,'Gỡ liên kết'):button('link:'+p,'Liên kết'))+'</div>').join('')+
  '<p class="testNote">Đổi mã hoặc gỡ một liên kết không xóa sổ. Email mẫu luôn có thể dùng lại.</p>'+home+button('logout','Đăng xuất thử'))
 }
 function newPin(){
  if(!demo.active)return start()
- view('Đặt mã mở sổ thử','Dùng 6 số giả để thử thao tác. Không dùng mã cá nhân hay mã ngân hàng.',sixForm('Mã thử mới','Tiếp tục')+'<p class="testNote">Mã chỉ có tác dụng trong bản mô phỏng và không khóa sổ tay thật.</p>','settings')
+ view('Đặt mã PIN thử','Dùng 6 số giả để thử thao tác. Không dùng mã cá nhân hay mã ngân hàng.',sixForm('Mã thử mới','Tiếp tục')+'<p class="testNote">Mã chỉ có tác dụng trong bản mô phỏng và không khóa sổ tay thật.</p>','settings')
  form(code=>{pending=code;confirmPin()})
 }
 async function digest(code,salt){
@@ -96,10 +96,10 @@ function confirmPin(){
 }
 function unlock(change){
  if(!demo.pin)return start()
- view(change?'Đổi mã mở sổ':'Mở tài khoản mẫu','Chỉ nhập mã thử bạn đã tạo trong thẻ này.',sixForm(change?'Mã thử hiện tại':'Mã mở sổ thử',change?'Tiếp tục':'Mở thử')+button('recover','Quên mã thử?'),change?'settings':'start')
+ view(change?'Đổi mã PIN':'Mở tài khoản mẫu','Chỉ nhập mã thử bạn đã tạo trong thẻ này.',sixForm(change?'Mã thử hiện tại':'Mã PIN thử',change?'Tiếp tục':'Mở thử')+button('recover','Quên mã thử?'),change?'settings':'start')
  form(async code=>{
  if(await digest(code,demo.pin.salt)!==demo.pin.hash)return error('Mã thử chưa đúng. Bạn có thể khôi phục qua hộp thư mẫu.')
- change?newPin():success('mã mở sổ')
+ change?newPin():success('mã PIN')
  })
 }
 root.addEventListener('click',e=>{

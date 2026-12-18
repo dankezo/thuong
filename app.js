@@ -22,7 +22,7 @@ function toast(t){(sheet.open?$('.sheetBody'):document.body).append(notice);$('#
 const heading=(i,title,action='')=>`<div class="heading"><h2>${icon(i,23)}${title}</h2>${action}</div>`
 function eventRow(e){
  const [i,t,color]=kinds[e.kind], l=e.left
- return btn('edit:'+e.id,`<span class="square ${color}">${icon(i,24)}</span><span class="info"><b>${h(e.title)}</b><small>${e.left===-1&&e.repeat==='year'?fmt(e.day).slice(0,5)+' hằng năm':e.left===-1&&e.repeat==='month'?'Ngày '+e.day.slice(-2)+' hằng tháng':fmt(e.day)} · ${t}</small></span>${l>=0?`<span class="badge ${color}">${l===0?'Hôm nay':l===1?'Ngày mai':'Còn '+l+' ngày'}</span>`:''}`,'event')
+ return btn('edit:'+e.id,`<span class="square ${color}">${eventIcon(e,24)}</span><span class="info"><b>${h(e.title)}</b><small>${e.left===-1&&e.repeat==='year'?fmt(e.day).slice(0,5)+' hằng năm':e.left===-1&&e.repeat==='month'?'Ngày '+e.day.slice(-2)+' hằng tháng':fmt(e.day)} · ${t}</small></span>${l>=0?`<span class="badge ${color}">${l===0?'Hôm nay':l===1?'Ngày mai':'Còn '+l+' ngày'}</span>`:''}`,'event')
 }
 function categoryCards(){return Object.entries(categories).map(([k,v])=>btn('category:'+k,img(k)+`<span class="info"><b>${v}</b><small>${count(k)} mục</small></span>`,'tile '+k)).join('')}
 function card(item){
@@ -41,7 +41,7 @@ function home(up){
  const days=diff(today,db.start)
  return `<div class="topGrid"><section class="hero ${days>999?"big":""}">
  ${coverMarkup()}<div class="glints" aria-hidden="true"><i></i><i></i><i></i><i></i><b>♥</b><b>♥</b></div><div class="bubbles"><i></i><i></i><i></i></div>
- ${btn('profile',`<span class="faces">${portrait('boy')}${portrait('girl')}</span><span class="names">${h(db.me)} &amp; ${h(db.her)}</span>${icon('pencil',16)}`,'couple','Sửa hồ sơ hai đứa')}
+ ${btn('profile',`<span class="faces">${portrait('boy')}${portrait('girl')}</span><span class="names">${h(db.me)} &amp; ${h(db.her)}</span>${icon('pencil',16)}`,'couple','Chỉnh sửa hồ sơ')}
  <div class="counter"><strong>${days}</strong> <span>ngày bên nhau</span></div>
  <div class="since">${icon('calendar-days',19)} Từ ngày ${fmt(db.start)}</div>
  </section>

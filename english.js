@@ -43,7 +43,7 @@ function localizedEntry(item){
 function allEvents(db){
  let list=db.items.filter(i=>i.type==='event'||i.type==='note'&&i.date)
  if(db.persona?.birth&&db.persona.birthday)list.push({id:'birth',type:'event',kind:'cake',date:db.persona.birth,title:'Birthday '+db.her,lead:3,repeat:'year'})
- if(db.ann)list.push({id:'ann',type:'event',title:db.annTitle||'Our anniversary',date:db.start,repeat:'year',kind:'love',lead:db.annLead??1,note:db.annNote})
+ if(db.ann)list.push({id:'ann',type:'event',emoji:db.annEmoji,title:db.annTitle||'Our anniversary',date:db.start,repeat:'year',kind:'love',lead:db.annLead??1,note:db.annNote})
  if(db.cycle)list.push({...db.cycle,id:'cycle',type:'event',kind:'cycle',repeat:'period',title:db.cycle.title||'Estimated period'})
  return list.map(localizedEntry)
 }
@@ -92,7 +92,7 @@ function toast(t){(sheet.open?$('.sheetBody'):document.body).append(notice);$('#
 const heading=(i,title,action='')=>`<div class="heading"><h2>${icon(i,23)}${title}</h2>${action}</div>`
 function eventRow(e){
  const [i,t,color]=kinds[e.kind], l=e.left
- return btn('edit:'+e.id,`<span class="square ${color}">${icon(i,24)}</span><span class="info"><b>${h(e.title)}</b><small>${e.left===-1&&e.repeat==='year'?fmt(e.day).slice(0,5)+' yearly':e.left===-1&&e.repeat==='month'?'Day '+e.day.slice(-2)+' monthly':fmt(e.day)} · ${t}</small></span>${l>=0?`<span class="badge ${color}">${l===0?'Today':l===1?'Tomorrow':'In '+l+' days'}</span>`:''}`,'event')
+ return btn('edit:'+e.id,`<span class="square ${color}">${eventIcon(e,24)}</span><span class="info"><b>${h(e.title)}</b><small>${e.left===-1&&e.repeat==='year'?fmt(e.day).slice(0,5)+' yearly':e.left===-1&&e.repeat==='month'?'Day '+e.day.slice(-2)+' monthly':fmt(e.day)} · ${t}</small></span>${l>=0?`<span class="badge ${color}">${l===0?'Today':l===1?'Tomorrow':'In '+l+' days'}</span>`:''}`,'event')
 }
 function categoryCards(){return Object.entries(categories).map(([k,v])=>btn('category:'+k,img(k)+`<span class="info"><b>${v}</b><small>${count(k)} items</small></span>`,'tile '+k)).join('')}
 function card(item){
@@ -200,7 +200,7 @@ function form(title,body,save,remove){
  }
 }
 function commit(msg='Changes saved'){
- localStorage.setItem(KEY,JSON.stringify(db));sheet.close();render();syncExtension();markDirty();toast(msg);checkNow()
+ localStorage.setItem(KEY,JSON.stringify(db));sheet.close();render();syncExtension();syncEmail();markDirty();toast(msg);checkNow()
 }
 function profile(){
  form('Our profiles',`<div class="portraits">${portrait('boy')}${img('like')}${portrait('girl')}</div>`+btn('persona',icon('user-round')+' Profiles & avatars','soft')+
@@ -217,7 +217,7 @@ function edit(type,id,fromDay){
  if(ann)title='Our anniversary'
  if(old.sample)body+='<p class="hint">Saving a sample turns it into a personal entry.</p>'
  const names={event:'Event name',like:'What does she like?',hate:'What does she dislike?',place:'Place or activity',gift:'Gift name',person:'Full name'}
- body+=field(names[type],'title',old.title||(cycle?'Estimated period':''),'text','required maxlength="100" autofocus')
+ body+=type==='event'?eventTitle(old,names[type],old.title||''):field(names[type],'title',old.title||(cycle?'Estimated period':''),'text','required maxlength="100" autofocus')
  if(type==='event'){
  if(!cycle&&!ann)body+=select('Event type','kind',Object.fromEntries(Object.entries(kinds).filter(([k])=>k!=='cycle').map(([k,v])=>[k,v[1]])),old.kind||'date')
  body+=field(cycle?'Start of last period':ann?'Together since':'Day','date',old.date||fromDay||(page==='calendar'?selected:today),'date','required min="1900-01-01" max="'+(cycle||ann?today:'2200-12-31')+'"')
@@ -232,7 +232,7 @@ function edit(type,id,fromDay){
  form(title,body,o=>{
  if(type==='event')o.lead=Number(o.lead)
  if(cycle)db.cycle={...o,interval:Number(o.interval)}
- else if(ann)Object.assign(db,{start:o.date,annTitle:o.title,annLead:o.lead,annNote:o.note})
+ else if(ann)Object.assign(db,{start:o.date,annEmoji:o.emoji,annTitle:o.title,annLead:o.lead,annNote:o.note})
  else{
  db.items=db.items.filter(x=>x.id!==id)
  db.items.unshift({...o,type,id:id||uid()})
@@ -251,12 +251,12 @@ function edit(type,id,fromDay){
 function alertList(){
  db.seen=today;localStorage.setItem(KEY,JSON.stringify(db));render()
  let soon=occurrences(db,today,add(today,7))
- show('Notifications',`<div class="heading"><b>Next 7 days</b>${link('remind','Reminder settings')}</div>${soon.map(eventRow).join('')||empty('No events this week')}`)
+ show('Notifications',`${alertTools()}<b>Next 7 days</b>${soon.map(eventRow).join('')||empty('No events this week')}`)
 }
 function notifySettings(){
  form('Reminders',field('Local reminder time','at',db.at,'time','required')+check('notify','Notify while the site is open',db.notify)+check('ext','Chrome / Edge extension reminders',db.ext)+
- '<p class="hint">The extension works while your browser is running, even with the tab closed. Only reminders for the next 365 days are shared, excluding notes and samples. Save the time before exporting to email.</p>'+
- options([['extension','download','Download extension','Chrome / Edge on desktop'],['email','mail','Gmail reminders','Schedule using your Google account']]),async o=>{
+ '<p class="hint">The extension works while your browser is running, even with the tab closed. Only reminders for the next 365 days are shared, excluding notes and samples.</p>'+
+ options([['extension','download','Download extension','Chrome / Edge on desktop'],['email','mail','Email reminders','Email address and delivery time']]),async o=>{
  if(o.notify&&(!('Notification' in window)||await Notification.requestPermission()!=='granted')){toast('Browser notifications are blocked');return}
  let disable=db.ext&&!o.ext
  db.at=o.at;db.notify=!!o.notify;db.ext=!!o.ext
@@ -271,28 +271,9 @@ window.addEventListener('message',e=>{if(e.source===window&&e.origin===location.
 function extension(){
  show('Chrome / Edge extension',`<p>${extensionHere?'Extension connected.':'Install the extension for reminders with this tab closed.'}</p><ol><li>Download and unzip the ZIP file.</li><li>Open <b>chrome://extensions</b> or <b>edge://extensions</b>. Enable Developer mode.</li><li>Click Load unpacked and choose the folder containing manifest.json.</li><li>Reload Thương, enable extension reminders and save.</li></ol><a class="primary" download href="Thuong-extension.zip">${icon('download')}Download extension</a>${btn('remind','Back','soft wide')}`)
 }
-function emailCode(){
- const tasks=reminders(db).map(e=>[e.day,e.text])
- return `// Thương • One year of reminders, sent only to the account running this script.
-const schedule = ${JSON.stringify(tasks,null,1)};
-function setup(){
- const address=Session.getEffectiveUser().getEmail();
- if(!address)throw Error("Google address unavailable");
- PropertiesService.getScriptProperties().setProperty('to',address);
- for (const t of ScriptApp.getProjectTriggers()) if(t.getHandlerFunction()==='notify')ScriptApp.deleteTrigger(t);
- ScriptApp.newTrigger('notify').timeBased().everyDays(1).atHour(${+db.at.slice(0,2)}).nearMinute(${+db.at.slice(-2)}).inTimezone('${Intl.DateTimeFormat().resolvedOptions().timeZone}').create();
-}
-function notify(){
- const today=Utilities.formatDate(new Date(),'${Intl.DateTimeFormat().resolvedOptions().timeZone}','yyyy-MM-dd');
- const lines=schedule.filter(row=>row[0]===today).map(row=>row[1]);
- if(lines.length)MailApp.sendEmail(PropertiesService.getScriptProperties().getProperty('to'),'Thương · Your reminders',lines.join('\\n'));
-}`
-}
-function email(){
- show('Gmail reminders',`<p>This script schedules ${reminders(db).length} reminders over the next 365 days, sent to your Google account around ${db.at}.</p><ol><li>Copy the code and open <a href="https://script.google.com/home" target="_blank" rel="noreferrer">Google Apps Script</a>.</li><li>Create a new project and replace the file contents with the code below.</li><li>Select function <b>setup</b>, click Run and grant permissions after reviewing the code.</li></ol><p class="hint">Code contains dates and event titles. After changes or one year, replace it and rerun setup in the same project. Delete the notify trigger to stop.</p><textarea aria-label="Apps Script code" id="code" readonly>${h(emailCode())}</textarea>${btn('copy',icon('copy')+'Copy code','primary wide')}${btn('remind','Back','soft wide')}`)
-}
+function email(){openEmail()}
 async function checkNow(){
- if(today!==iso(new Date())){today=iso(new Date());render();syncExtension()}
+ if(today!==iso(new Date())){today=iso(new Date());render();syncExtension();syncEmail()}
  if(!db.notify||db.ext&&extensionHere||!('Notification'in window)||Notification.permission!=='granted'||new Date().toTimeString().slice(0,5)<db.at)return
  const due=reminders(db).filter(e=>e.day===today&&!db.sent?.includes(e.key))
  if(!due.length)return
@@ -332,7 +313,6 @@ document.addEventListener('click',async e=>{
  case 'remind':notifySettings();return
  case 'extension':extension();return
  case 'email':email();return
- case 'copy':$('#code').select();try{await navigator.clipboard.writeText($('#code').value);toast('Code copied')}catch{toast('Use Copy on the selected code')}return
  case 'mode':calMode=k==='0'?'month':'all';break
  case 'month':{let d=dateObj(month+'-01');d.setMonth(d.getMonth()+Number(k));if(d.getFullYear()<1900||d.getFullYear()>2200)return;selected=iso(d);month=selected.slice(0,7);break}
  case 'day':case 'today':selected=k||today;month=selected.slice(0,7);break
@@ -385,7 +365,7 @@ function calendarCell(day,events,compact,muted){
  const style=[current?'chosen':'',day===today?'now':'',muted?'dim':'',period?'rose':'',period?.estimate?'predicted':'',mark.length?'hasItem':''].join(' ')
  const hint=[fmt(day),period?.text,...mark.map(x=>x.title)].filter(Boolean).join(' · ')
  const e=mark[0]
- const stamp=e?'<span class="dayStamp '+kinds[e.kind][2]+'">'+icon(e.type==='note'?'notebook-pen':kinds[e.kind][0],compact?13:16)+(mark.length>1?'<em>+</em>':'')+'</span>':''
+ const stamp=e?'<span class="dayStamp '+kinds[e.kind][2]+'">'+eventIcon(e,compact?13:16)+(mark.length>1?'<em>+</em>':'')+'</span>':''
  return `<button type="button" class="${style}" data-a="${compact?'peek':'day'}:${day}" data-day="${day}" aria-label="${h(hint)}" style="--rose:${period?.tone||0}%">${+day.slice(-2)}${stamp}</button>`
 }
 function legend(){
@@ -395,7 +375,7 @@ function dayInfo(day,hover=false){
  const events=occurrences(db,day,day).filter(e=>e.kind!=='cycle'),period=periodOn(day)
  const rows=events.map(e=>{
  const [i,t,color]=kinds[e.kind]
- let html='<span class="square '+color+'">'+icon(e.type==='note'?'notebook-pen':i,20)+'</span><span class="info"><b>'+h(e.title)+'</b>'+(e.note?'<small>'+h(e.note)+'</small>':'')+'</span>'
+ let html='<span class="square '+color+'">'+eventIcon(e,20)+'</span><span class="info"><b>'+h(e.title)+'</b>'+(e.note?'<small>'+h(e.note)+'</small>':'')+'</span>'
  return hover?'<div class="peekRow">'+html+'</div>':btn('edit:'+e.id,html,'peekRow')
  }).join('')
  return '<div class="dayDetails">'+(period?btn('edit:cycle',icon('droplet',17)+period.text,'periodText'):'')+rows+(!events.length&&!period?'<p class="freeDay">No events or notes on this day.</p>':'')+'</div>'
@@ -775,9 +755,9 @@ document.addEventListener('click',e=>{
  const a=e.target.closest('[data-a]')?.dataset.a
  if(a==='legal')show('About the app',legalLinks)
  if(a==='privacy')show('On-device data','<p>The GitHub Pages demo uses sample data and saves changes in this browser. No real login or sync. Avoid entering personal information, especially health details or phone numbers.</p>'+legalLinks+btn('export','Back up notebook','soft wide')+btn('eraseLocal',icon('trash-2')+'Clear local data','soft wide'))
- if(a==='eraseLocal')confirmAction('Clear data on this device?','Clears the notebook, demo feed and preferences. Downloads, backups, Gmail tasks and other devices remain intact. Sample entries will reappear.',()=>{
+ if(a==='eraseLocal')confirmAction('Clear data on this device?','Clears the notebook, demo feed and preferences. Downloads, backups, email schedules and other devices remain intact. Sample entries will reappear.',()=>{
  if(extensionHere)postSchedule([])
- for(const key of ['-pic-boy','-pic-girl','-welcome','-milestone'])localStorage.removeItem(KEY+key);sessionStorage.removeItem(bannerKey);localStorage.removeItem(coverStorage());localStorage.removeItem(prefKey);sessionStorage.removeItem(prefKey);localStorage.removeItem(KEY);localStorage.removeItem(boardKey);sessionStorage.removeItem('thuong-login-lab-v1')
+ for(const key of ['-pic-boy','-pic-girl','-welcome','-milestone'])localStorage.removeItem(KEY+key);sessionStorage.removeItem(bannerKey);forgetEmail();localStorage.removeItem(coverStorage());localStorage.removeItem(prefKey);sessionStorage.removeItem(prefKey);localStorage.removeItem(KEY);localStorage.removeItem(boardKey);sessionStorage.removeItem('thuong-login-lab-v1')
  setTimeout(()=>location.reload(),180)
  })
 })

@@ -19,7 +19,7 @@ function calendarCell(day,events,compact,muted){
  const style=[current?'chosen':'',day===today?'now':'',muted?'dim':'',period?'rose':'',period?.estimate?'predicted':'',mark.length?'hasItem':''].join(' ')
  const hint=[fmt(day),period?.text,...mark.map(x=>x.title)].filter(Boolean).join(' · ')
  const e=mark[0]
- const stamp=e?'<span class="dayStamp '+kinds[e.kind][2]+'">'+icon(e.type==='note'?'notebook-pen':kinds[e.kind][0],compact?13:16)+(mark.length>1?'<em>+</em>':'')+'</span>':''
+ const stamp=e?'<span class="dayStamp '+kinds[e.kind][2]+'">'+eventIcon(e,compact?13:16)+(mark.length>1?'<em>+</em>':'')+'</span>':''
  return `<button type="button" class="${style}" data-a="${compact?'peek':'day'}:${day}" data-day="${day}" aria-label="${h(hint)}" style="--rose:${period?.tone||0}%">${+day.slice(-2)}${stamp}</button>`
 }
 function legend(){
@@ -29,7 +29,7 @@ function dayInfo(day,hover=false){
  const events=occurrences(db,day,day).filter(e=>e.kind!=='cycle'),period=periodOn(day)
  const rows=events.map(e=>{
  const [i,t,color]=kinds[e.kind]
- let html='<span class="square '+color+'">'+icon(e.type==='note'?'notebook-pen':i,20)+'</span><span class="info"><b>'+h(e.title)+'</b>'+(e.note?'<small>'+h(e.note)+'</small>':'')+'</span>'
+ let html='<span class="square '+color+'">'+eventIcon(e,20)+'</span><span class="info"><b>'+h(e.title)+'</b>'+(e.note?'<small>'+h(e.note)+'</small>':'')+'</span>'
  return hover?'<div class="peekRow">'+html+'</div>':btn('edit:'+e.id,html,'peekRow')
  }).join('')
  return '<div class="dayDetails">'+(period?btn('edit:cycle',icon('droplet',17)+period.text,'periodText'):'')+rows+(!events.length&&!period?'<p class="freeDay">Ngày này chưa có lịch hẹn hay ghi chú.</p>':'')+'</div>'

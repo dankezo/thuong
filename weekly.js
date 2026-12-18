@@ -9,7 +9,7 @@ const weekly=[
  links:[['Liu et al. · Experiment 4b, p. 10','https://www.apa.org/pubs/journals/releases/psp-pspi0000402.pdf#page=10']]},
  {id:'clay-date',art:'clay',kind:'place',label:['Hà Nội','Hanoi'],
  title:['Cuối tuần đi nặn gốm nhé?','A clay date this weekend?'],
- body:[['Mỗi đứa nặn một chiếc đĩa đựng món đồ người kia hay để quên. Giấu một ký hiệu riêng dưới đáy, tới lúc nhận gốm mới bật mí.','Make a tiny dish for the thing your partner always misplaces. Hide a symbol on the bottom and reveal it when you collect the pottery.'],
+ body:[['Mỗi người nặn một chiếc đĩa đựng món đồ người kia hay để quên. Giấu một ký hiệu riêng dưới đáy, tới lúc nhận gốm mới bật mí.','Make a tiny dish for the thing your partner always misplaces. Hide a symbol on the bottom and reveal it when you collect the pottery.'],
  ['Nếu ở Hà Nội, thử xem lịch nặn tay của Vietclay. Hỏi trước phí nung, ngày nhận và cách gửi đồ về nhà.','In Hanoi, check Vietclay’s hand-building sessions. Ask about firing fees, pickup dates and delivery.']],
  links:[['Vietclay · Hà Nội','https://vietclay.com/workshop-lam-gom-nan-tay']]},
  {id:'duo-booth',art:95,label:['Yêu xa','Long distance'],
@@ -19,7 +19,7 @@ const weekly=[
  links:[['LensBooth · Duo Booth','https://lensbooth.app/booth']]},
  {id:'duet',art:'game',label:['Trò hai người','Two-player game'],
  title:['Một từ thôi, em đoán được không?','Can you guess from one word?'],
- body:[['Thử Codenames Duet. Tạo phòng, chọn Duet rồi gửi đường dẫn cho nàng. Hai đứa cùng một đội, lần lượt gợi ý bằng một từ và một con số để tìm các ô đúng.','Try Codenames Duet. Create a room, select Duet and share the link. Play on the same team and take turns giving a word and a number to find the right cards.'],['Chơi xong, kể nhau nghe vì sao lại chọn từ khó hiểu nhất ván. Đôi khi đoạn này vui hơn cả lúc thắng.','Afterwards, explain your most baffling clue to each other. Sometimes that part beats winning.']],
+ body:[['Thử Codenames Duet. Tạo phòng, chọn Duet rồi gửi đường dẫn cho nàng. Cùng một đội, lần lượt gợi ý bằng một từ và một con số để tìm các ô đúng.','Try Codenames Duet. Create a room, select Duet and share the link. Play on the same team and take turns giving a word and a number to find the right cards.'],['Chơi xong, kể nhau nghe vì sao lại chọn từ khó hiểu nhất ván. Đôi khi đoạn này vui hơn cả lúc thắng.','Afterwards, explain your most baffling clue to each other. Sometimes that part beats winning.']],
  links:[['Codenames · Duet','https://www.codenamesgame.com/play-online']]},
  {id:'seven-minutes',art:84,label:['Nghiên cứu','Research'],
  title:['Thử điều mới trong 7 phút','Try something new in 7 minutes'],
@@ -28,5 +28,5 @@ const weekly=[
  links:[['Aron et al. (2000) · PubMed','https://pubmed.ncbi.nlm.nih.gov/10707334/']]},
  {id:'colour-walk',art:66,label:['Dạo phố','City walk'],
  title:['Săn một màu trong phố','A colour hunt in the city'],
- body:[['Trước khi ra đường, nàng chọn một màu. Trong 20 phút đi bộ, mỗi người chụp ba thứ có màu đó. Đến quán nước mới được mở ảnh cho nhau xem.','Before heading out, let her choose a colour. Take a 20-minute walk and photograph three things in that colour. Wait until you stop for a drink to compare.'],['Chọn tấm hai đứa thích nhất rồi lấy làm hình nền Thương cho tuần tới.','Pick your favourite shot and use it as next week’s Thương background.']]}
+ body:[['Trước khi ra đường, nàng chọn một màu. Trong 20 phút đi bộ, mỗi người chụp ba thứ có màu đó. Đến quán nước mới được mở ảnh cho nhau xem.','Before heading out, let her choose a colour. Take a 20-minute walk and photograph three things in that colour. Wait until you stop for a drink to compare.'],['Chọn tấm ưng ý nhất rồi lấy làm hình nền Thương cho tuần tới.','Pick your favourite shot and use it as next week’s Thương background.']]}
 ]

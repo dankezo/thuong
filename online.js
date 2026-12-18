@@ -24,9 +24,9 @@ document.addEventListener('click',e=>{
  const a=e.target.closest('[data-a]')?.dataset.a
  if(a==='legal')show('Thông tin ứng dụng',legalLinks)
  if(a==='privacy')show('Dữ liệu trên thiết bị','<p>Bản trải nghiệm trên GitHub Pages dùng dữ liệu mẫu và lưu thay đổi tại trình duyệt. Không có đăng nhập hay đồng bộ. Tránh nhập thông tin thật, đặc biệt là dữ liệu sức khỏe và số điện thoại.</p>'+legalLinks+btn('export','Sao lưu sổ tay','soft wide')+btn('eraseLocal',icon('trash-2')+'Xóa dữ liệu trên máy','soft wide'))
- if(a==='eraseLocal')confirmAction('Xóa dữ liệu trên máy này?','Xóa sổ tay, bảng tin thử và tùy chọn. Ảnh đã tải, tệp sao lưu, tác vụ Gmail và dữ liệu trên máy khác vẫn còn. Ứng dụng sẽ mở lại với dữ liệu mẫu.',()=>{
+ if(a==='eraseLocal')confirmAction('Xóa dữ liệu trên máy này?','Xóa sổ tay, bảng tin thử và tùy chọn. Ảnh đã tải, tệp sao lưu, lịch gửi email và dữ liệu trên máy khác vẫn còn. Ứng dụng sẽ mở lại với dữ liệu mẫu.',()=>{
  if(extensionHere)postSchedule([])
- for(const key of ['-pic-boy','-pic-girl','-welcome','-milestone'])localStorage.removeItem(KEY+key);sessionStorage.removeItem(bannerKey);localStorage.removeItem(coverStorage());localStorage.removeItem(prefKey);sessionStorage.removeItem(prefKey);localStorage.removeItem(KEY);localStorage.removeItem(boardKey);sessionStorage.removeItem('thuong-login-lab-v1')
+ for(const key of ['-pic-boy','-pic-girl','-welcome','-milestone'])localStorage.removeItem(KEY+key);sessionStorage.removeItem(bannerKey);forgetEmail();localStorage.removeItem(coverStorage());localStorage.removeItem(prefKey);sessionStorage.removeItem(prefKey);localStorage.removeItem(KEY);localStorage.removeItem(boardKey);sessionStorage.removeItem('thuong-login-lab-v1')
  setTimeout(()=>location.reload(),180)
  })
 })

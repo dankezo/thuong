@@ -18,10 +18,10 @@ function form(title,body,save,remove){
  }
 }
 function commit(msg='Đã lưu thay đổi'){
- localStorage.setItem(KEY,JSON.stringify(db));sheet.close();render();syncExtension();markDirty();toast(msg);checkNow()
+ localStorage.setItem(KEY,JSON.stringify(db));sheet.close();render();syncExtension();syncEmail();markDirty();toast(msg);checkNow()
 }
 function profile(){
- form('Hồ sơ hai đứa',`<div class="portraits">${portrait('boy')}${img('like')}${portrait('girl')}</div>`+btn('persona',icon('user-round')+' Info & avatar hai đứa','soft')+
+ form('Tên và ngày kỷ niệm',`<div class="portraits">${portrait('boy')}${img('like')}${portrait('girl')}</div>`+btn('persona',icon('user-round')+' Thông tin và ảnh đại diện','soft')+
  field('Tên bạn','me',db.me,'text','required maxlength="28"')+field('Tên người yêu','her',db.her,'text','required maxlength="28"')+
  field('Ngày bắt đầu yêu','start',db.start,'date','required min="1900-01-01" max="'+today+'"')+check('ann','Tự thêm kỷ niệm mỗi năm vào lịch',db.ann),
  o=>{Object.assign(db,o,{ann:!!o.ann});commit()})
@@ -35,7 +35,7 @@ function edit(type,id,fromDay){
  if(ann)title='Kỷ niệm ngày yêu'
  if(old.sample)body+='<p class="hint">Mục mẫu sẽ thành mục cá nhân khi bạn lưu.</p>'
  const names={event:'Tên sự kiện',like:'Nàng thích gì?',hate:'Nàng không thích gì?',place:'Tên địa điểm / hoạt động',gift:'Tên món quà',person:'Họ và tên'}
- body+=field(names[type],'title',old.title||(cycle?'Kỳ kinh dự kiến':''),'text','required maxlength="100" autofocus')
+ body+=type==='event'?eventTitle(old,names[type],old.title||''):field(names[type],'title',old.title||(cycle?'Kỳ kinh dự kiến':''),'text','required maxlength="100" autofocus')
  if(type==='event'){
  if(!cycle&&!ann)body+=select('Loại sự kiện','kind',Object.fromEntries(Object.entries(kinds).filter(([k])=>k!=='cycle').map(([k,v])=>[k,v[1]])),old.kind||'date')
  body+=field(cycle?'Ngày bắt đầu kỳ gần nhất':ann?'Ngày bắt đầu yêu':'Ngày','date',old.date||fromDay||(page==='calendar'?selected:today),'date','required min="1900-01-01" max="'+(cycle||ann?today:'2200-12-31')+'"')
@@ -50,7 +50,7 @@ function edit(type,id,fromDay){
  form(title,body,o=>{
  if(type==='event')o.lead=Number(o.lead)
  if(cycle)db.cycle={...o,interval:Number(o.interval)}
- else if(ann)Object.assign(db,{start:o.date,annTitle:o.title,annLead:o.lead,annNote:o.note})
+ else if(ann)Object.assign(db,{start:o.date,annEmoji:o.emoji,annTitle:o.title,annLead:o.lead,annNote:o.note})
  else{
  db.items=db.items.filter(x=>x.id!==id)
  db.items.unshift({...o,type,id:id||uid()})
@@ -69,12 +69,12 @@ function edit(type,id,fromDay){
 function alertList(){
  db.seen=today;localStorage.setItem(KEY,JSON.stringify(db));render()
  let soon=occurrences(db,today,add(today,7))
- show('Thông báo',`<div class="heading"><b>7 ngày tới</b>${link('remind','Cài đặt nhắc lịch')}</div>${soon.map(eventRow).join('')||empty('Tuần này chưa có lịch')}`)
+ show('Thông báo',`${alertTools()}<b>7 ngày tới</b>${soon.map(eventRow).join('')||empty('Tuần này chưa có lịch')}`)
 }
 function notifySettings(){
  form('Nhắc lịch',field('Giờ nhắc theo giờ địa phương','at',db.at,'time','required')+check('notify','Thông báo khi mở web',db.notify)+check('ext','Nhắc qua tiện ích Chrome / Edge',db.ext)+
- '<p class="hint">Tiện ích có thể nhắc khi đóng tab và trình duyệt vẫn chạy. Chỉ gửi lịch nhắc trong 365 ngày tới, không gửi ghi chú hoặc dữ liệu mẫu. Lưu giờ trước khi xuất lịch email.</p>'+
- options([['extension','download','Tải tiện ích','Chrome / Edge trên máy tính'],['email','mail','Nhắc qua Gmail','Tạo lịch gửi bằng tài khoản Google của bạn']]),async o=>{
+ '<p class="hint">Tiện ích có thể nhắc khi đóng tab và trình duyệt vẫn chạy. Chỉ gửi lịch nhắc trong 365 ngày tới, không gửi ghi chú hoặc dữ liệu mẫu.</p>'+
+ options([['extension','download','Tải tiện ích','Chrome / Edge trên máy tính'],['email','mail','Nhắc qua email','Địa chỉ nhận và giờ gửi']]),async o=>{
  if(o.notify&&(!('Notification' in window)||await Notification.requestPermission()!=='granted')){toast('Trình duyệt chưa cho phép thông báo');return}
  let disable=db.ext&&!o.ext
  db.at=o.at;db.notify=!!o.notify;db.ext=!!o.ext
@@ -89,28 +89,9 @@ window.addEventListener('message',e=>{if(e.source===window&&e.origin===location.
 function extension(){
  show('Tiện ích Chrome / Edge',`<p>${extensionHere?'Đã kết nối với tiện ích.':'Cài tiện ích để nhận lời nhắc khi đóng tab.'}</p><ol><li>Tải và giải nén tệp ZIP.</li><li>Mở <b>chrome://extensions</b> hoặc <b>edge://extensions</b>. Bật Chế độ dành cho nhà phát triển.</li><li>Chọn Tải tiện ích đã giải nén và chọn thư mục chứa manifest.json.</li><li>Tải lại trang Thương, bật nhắc qua tiện ích và lưu lại.</li></ol><a class="primary" download href="Thuong-extension.zip">${icon('download')}Tải tiện ích</a>${btn('remind','Quay lại','soft wide')}`)
 }
-function emailCode(){
- const tasks=reminders(db).map(e=>[e.day,e.text])
- return `// Thương • Lịch nhắc một năm. Chỉ gửi tới chính tài khoản chạy đoạn mã này.
-const schedule = ${JSON.stringify(tasks,null,1)};
-function setup(){
- const address=Session.getEffectiveUser().getEmail();
- if(!address)throw Error("Không tìm thấy địa chỉ Google");
- PropertiesService.getScriptProperties().setProperty('to',address);
- for (const t of ScriptApp.getProjectTriggers()) if(t.getHandlerFunction()==='notify')ScriptApp.deleteTrigger(t);
- ScriptApp.newTrigger('notify').timeBased().everyDays(1).atHour(${+db.at.slice(0,2)}).nearMinute(${+db.at.slice(-2)}).inTimezone('${Intl.DateTimeFormat().resolvedOptions().timeZone}').create();
-}
-function notify(){
- const today=Utilities.formatDate(new Date(),'${Intl.DateTimeFormat().resolvedOptions().timeZone}','yyyy-MM-dd');
- const lines=schedule.filter(row=>row[0]===today).map(row=>row[1]);
- if(lines.length)MailApp.sendEmail(PropertiesService.getScriptProperties().getProperty('to'),'Thương · Lịch nhắc của bạn',lines.join('\\n'));
-}`
-}
-function email(){
- show('Nhắc qua Gmail',`<p>Mã này tạo ${reminders(db).length} lời nhắc trong 365 ngày tới, gửi tới chính tài khoản Google của bạn vào khoảng ${db.at}.</p><ol><li>Sao chép mã và mở <a href="https://script.google.com/home" target="_blank" rel="noreferrer">Google Apps Script</a>.</li><li>Tạo dự án mới, thay nội dung tệp bằng mã bên dưới.</li><li>Chọn hàm <b>setup</b>, nhấn Chạy và cấp quyền sau khi kiểm tra mã.</li></ol><p class="hint">Mã chứa ngày và tên sự kiện. Khi đổi lịch hoặc hết một năm, thay mã và chạy lại setup trong cùng dự án. Xóa trình kích hoạt notify để dừng.</p><textarea aria-label="Mã Apps Script" id="code" readonly>${h(emailCode())}</textarea>${btn('copy',icon('copy')+'Sao chép mã','primary wide')}${btn('remind','Quay lại','soft wide')}`)
-}
+function email(){openEmail()}
 async function checkNow(){
- if(today!==iso(new Date())){today=iso(new Date());render();syncExtension()}
+ if(today!==iso(new Date())){today=iso(new Date());render();syncExtension();syncEmail()}
  if(!db.notify||db.ext&&extensionHere||!('Notification'in window)||Notification.permission!=='granted'||new Date().toTimeString().slice(0,5)<db.at)return
  const due=reminders(db).filter(e=>e.day===today&&!db.sent?.includes(e.key))
  if(!due.length)return
@@ -150,7 +131,6 @@ document.addEventListener('click',async e=>{
  case 'remind':notifySettings();return
  case 'extension':extension();return
  case 'email':email();return
- case 'copy':$('#code').select();try{await navigator.clipboard.writeText($('#code').value);toast('Đã sao chép mã')}catch{toast('Dùng lệnh Sao chép với phần mã đã chọn')}return
  case 'mode':calMode=k==='0'?'month':'all';break
  case 'month':{let d=dateObj(month+'-01');d.setMonth(d.getMonth()+Number(k));if(d.getFullYear()<1900||d.getFullYear()>2200)return;selected=iso(d);month=selected.slice(0,7);break}
  case 'day':case 'today':selected=k||today;month=selected.slice(0,7);break

@@ -10,7 +10,7 @@ const sample='<div class="sample"><img alt="" src="boy3.webp"><div><b>Minh · De
 const action=(a,t)=>button(a,t,'primary')
 const back=a=>button(a,svg('chevron-left')+' Back','back')
 const guest='<a class="guest" href="./">Continue as guest</a>'
-const home='<a class="primary" href="./">Open local notebook</a>'
+const home='<a class="primary" href="./">Open Thương</a>'
 let demo={linked:[],active:false},otp,expires,failures=0,timer,pending,oldPin,returnTo
 try{const existing=JSON.parse(sessionStorage.getItem(storageKey));if(existing&&Array.isArray(existing.linked))demo=existing}catch{}
 function save(){try{sessionStorage.setItem(storageKey,JSON.stringify(demo))}catch{}}
@@ -21,7 +21,7 @@ function view(title,desc,body,prev=''){
 }
 function start(){
  otp=null;pending=null;oldPin=null
- view('Welcome to Thương','Choose how to open your shared story.',
+ view('Welcome to Thương','Try signing in or continue as a guest.',
  '<div class="mailField">'+svg('mail')+'<span>'+identity+'</span><small>Sample email</small></div>'+
  action('otp','Get a demo code')+
  (demo.pin?button('unlock','Use your demo PIN'):'')+

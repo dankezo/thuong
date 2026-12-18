@@ -43,7 +43,7 @@ function localizedEntry(item){
 function allEvents(db){
  let list=db.items.filter(i=>i.type==='event'||i.type==='note'&&i.date)
  if(db.persona?.birth&&db.persona.birthday)list.push({id:'birth',type:'event',kind:'cake',date:db.persona.birth,title:'Sinh nhật '+db.her,lead:3,repeat:'year'})
- if(db.ann)list.push({id:'ann',type:'event',title:db.annTitle||'Kỷ niệm ngày yêu',date:db.start,repeat:'year',kind:'love',lead:db.annLead??1,note:db.annNote})
+ if(db.ann)list.push({id:'ann',type:'event',emoji:db.annEmoji,title:db.annTitle||'Kỷ niệm ngày yêu',date:db.start,repeat:'year',kind:'love',lead:db.annLead??1,note:db.annNote})
  if(db.cycle)list.push({...db.cycle,id:'cycle',type:'event',kind:'cycle',repeat:'period',title:db.cycle.title||'Kỳ kinh dự kiến'})
  return list.map(localizedEntry)
 }

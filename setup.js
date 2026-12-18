@@ -15,7 +15,7 @@ function sandboxUser(){
 }
 function exitNotebook(){
  const active=sandboxUser().active
- const title=active?tr('Đăng xuất','Sign out'):tr('Thoát về màn chào','Exit to welcome')
+ const title=active?tr('Đăng xuất','Sign out'):tr('Thoát','Exit')
  const message=tr('Sổ tay vẫn ở trên máy và có thể mở lại mà không cần mã.','Your notebook stays on this device and can be reopened without a PIN.')+(typeof sync!=='undefined'?tr(' Thao tác này không đăng xuất ChatGPT.',' This does not sign you out of ChatGPT.'):'')
  confirmAction(title+'?',message,()=>{
  const user=sandboxUser()
@@ -26,11 +26,11 @@ function exitNotebook(){
 function settingsMenu(group=''){
  const cloudEnabled=typeof sync!=='undefined',active=sandboxUser().active
  const groups={
- people:['heart',tr('Hai đứa','Our profiles'),tr('Tên, ngày bắt đầu và Info','Names, start date and info'),[
- ['profile','heart',tr('Hồ sơ hai đứa','Our profiles'),h(db.me)+' &amp; '+h(db.her)],
+ people:['heart',tr('Hồ sơ','Profile'),tr('Tên, ảnh đại diện và ngày kỷ niệm','Names, avatars and anniversary'),[
+ ['profile','heart',tr('Tên và ngày kỷ niệm','Our profiles'),h(db.me)+' &amp; '+h(db.her)],
  ['portraits','user-round',tr('Đổi avatar','Change avatar'),tr('Ảnh riêng hoặc chibi','Photos or chibi characters')],
  ['persona','book-heart',tr('Info của nàng','Her info'),tr('Sinh nhật, số đo và nhân vật 3D','Birthday, measurements and 3D characters')],
- ['welcomeAgain','circle-help',tr('Xem lại hướng dẫn','Replay welcome')]]],
+ ['welcomeAgain','circle-help',tr('Thiết lập lại tên và ngày','Edit welcome details')]]],
  style:['palette',tr('Giao diện & ngôn ngữ','Appearance & language'),tr('Màu sắc, hình nền và ảnh bìa','Colours, wallpaper and cover'),[
  ['theme','palette',tr('Màu sắc & hình nền','Colours & background')],
  ['cover','image',tr('Ảnh bìa đếm ngày','Day counter cover')],
@@ -39,12 +39,13 @@ function settingsMenu(group=''){
  ['remind','bell-ring',tr('Nhắc lịch','Reminders'),tr('Trình duyệt, tiện ích và email','Browser, extension and email')],
  ['edit:cycle','droplet',tr('Theo dõi chu kỳ','Cycle tracking'),db.cycle?tr('Đang bật','On'):tr('Đang tắt','Off')]]],
  data:['lock',tr('Tài khoản & dữ liệu','Account & data'),cloudEnabled?syncStatus():tr('Đăng nhập thử và sao lưu','Sign-in demo and backups'),[
- ['loginLab','key-round',tr('Đăng nhập thử','Sign-in demo'),tr('Mã email, mã mở sổ và liên kết mẫu','Email code, PIN and linked accounts')],
+ ['loginLab','key-round',tr('Đăng nhập thử','Sign-in demo'),tr('Mã PIN và tài khoản liên kết','PIN and linked accounts')],
  cloudEnabled?['cloud','globe',tr('Tài khoản & đồng bộ','Account & sync'),syncStatus()]:['privacy','lock',tr('Dữ liệu & quyền riêng tư','Data & privacy'),tr('Chỉ lưu trên trình duyệt này','Stored only in this browser')],
  ['export','download',tr('Sao lưu dữ liệu','Back up notebook'),tr('Tải tệp JSON có cả nội dung riêng tư','Download JSON, including private notes')],
  ['import','upload',tr('Khôi phục dữ liệu','Restore notebook'),tr('Nhập từ bản sao lưu','Import a backup')],
  ...(db.items.some(x=>x.sample)?[['clear','trash-2',tr('Xóa dữ liệu mẫu','Remove samples'),tr('Giữ ngày lễ và các mục bạn đã lưu','Keep holidays and saved entries')]]:[])]],
- help:['message-circle',tr('Góp ý & hỗ trợ','Feedback & support'),tr('Liên hệ Danny','Contact Danny'),[
+ help:['message-circle',tr('Hướng dẫn & hỗ trợ','Help & support'),tr('Video hướng dẫn, góp ý và liên hệ','Video tour and feedback'),[
+ ['videoGuide','circle-play',tr('Video hướng dẫn','Video tour'),tr('20 giây','20 seconds')],
  ['feedback','message-circle',tr('Góp ý cho Danny','Feedback for Danny'),tr('Liên hệ nhà phát triển','Developer contact')],
  ...(!cloudEnabled?[['legal','circle-help',tr('Điều khoản & liên hệ','Terms & contact')]]:[])]]
  }
@@ -55,9 +56,9 @@ function settingsMenu(group=''){
  backToMenu('')
  return
  }
- const top='<div class="identity">'+btn('portraits',portrait('boy')+'<span>'+icon('pencil',13)+'</span>','myPhoto',tr('Thay ảnh đại diện','Edit profile picture'))+'<div><b>'+h(db.me)+'</b><small>'+(active?tr('Đang đăng nhập thử','Signed in to demo'):cloudEnabled?syncStatus():tr('Sổ trên máy','Local notebook'))+'</small></div>'+btn('portraits',tr('Đổi avatar','Edit avatar'),'soft')+'</div>'
+ const top='<div class="identity">'+btn('portraits',portrait('boy')+'<span>'+icon('pencil',13)+'</span>','myPhoto',tr('Thay ảnh đại diện','Edit profile picture'))+'<div><b>'+h(db.me)+'</b><small>'+(active?tr('Đang đăng nhập thử','Signed in to demo'):cloudEnabled?syncStatus():tr('Chưa đăng nhập','Guest'))+'</small></div>'+btn('portraits',tr('Đổi avatar','Edit avatar'),'soft')+'</div>'
  const menu=Object.entries(groups).map(([k,[i,t,sub]])=>btn('section:'+k,'<span class="menuIcon">'+icon(i,21)+'</span><span class="info"><b>'+t+'</b><small>'+sub+'</small></span>'+icon('chevron-right',18),'menuRow')).join('')
- show(tr('Cài đặt','Settings'),top+menu+btn('signOut',icon('log-out',18)+(active?tr('Đăng xuất','Sign out'):tr('Thoát về màn chào','Exit to welcome')),'exitBook'),'menuSheet')
+ show(tr('Cài đặt','Settings'),top+menu+btn('signOut',icon('log-out',18)+(active?tr('Đăng xuất','Sign out'):tr('Thoát','Exit')),'exitBook'),'menuSheet')
  sheet.dataset.menu='main'
 }
 function backToMenu(group){

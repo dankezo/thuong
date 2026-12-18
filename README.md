@@ -34,3 +34,9 @@ MediaPipe Tasks Vision và mô hình Selfie Segmenter của Google nằm trong v
 ## Gợi ý từ Danny
 
 Để cập nhật hằng tuần, sửa [weekly.js](https://github.com/dankezo/thuong/edit/main/weekly.js). Sao chép một mục có cấu trúc phù hợp lên đầu danh sách, dùng id mới và điền từng cặp nội dung tiếng Việt, tiếng Anh. Kiểm tra liên kết và số liệu trước khi commit. Các bài cũ vẫn có thể giữ nguyên. Không đặt thông tin cá nhân, khóa API hoặc mã bí mật trong tệp. Chỉ người có quyền sửa kho mới có thể đăng. Gợi ý không có phiếu hay bình luận. Bản người đọc lưu vào sổ là một bản sao riêng.
+
+## Hướng dẫn và nhắc lịch
+
+[Xem video 20 giây](https://dankezo.github.io/thuong/#tour) hoặc chọn Cài đặt → Hướng dẫn & hỗ trợ → Video hướng dẫn. Chọn biểu tượng ngay cạnh tên sự kiện khi tạo hoặc sửa lịch.
+
+Mục chuông có lối tắt nhắc qua email. Bản web chỉ hiển thị ví dụ cho đến khi quản trị viên kết nối dịch vụ qua mail-config.js. Tệp này chỉ nhận URL công khai của Worker, không đưa khóa vào repo. Mã Apps Script cũ do người dùng tự cài cần tắt riêng nếu không còn sử dụng.
