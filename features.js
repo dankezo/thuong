@@ -62,8 +62,29 @@ function videoGuide(first=false){
  const which=Math.min(4,Math.floor(player.currentTime/4))
  entries.forEach((b,i)=>b.setAttribute('aria-pressed',i===which))
  }
- entries.forEach((b,i)=>b.onclick=()=>{player.currentTime=i*4;player.play().catch(()=>{});update()})
+ // Some static hosts serve the MP4 without byte-range support.
+ let localVideo,pending,closed=false
+ const controller=new AbortController()
+ async function jump(to){
+  if(!localVideo&&(!player.seekable.length||player.seekable.end(player.seekable.length-1)<to)){
+   try{
+    pending??=fetch(name+'.mp4',{signal:controller.signal}).then(async res=>{
+     if(!res.ok)throw Error()
+     const data=await res.blob()
+     if(closed)return
+     localVideo=URL.createObjectURL(data)
+     player.src=localVideo
+    })
+    await pending
+   }catch{pending=null}
+  }
+  if(closed)return
+  player.currentTime=to
+  player.play().catch(()=>{})
+  update()
+ }
+ entries.forEach((b,i)=>b.onclick=()=>jump(i*4))
  player.ontimeupdate=update;update()
- sheet.addEventListener('close',()=>{player.pause();if(first)celebrate()},{once:true})
+ sheet.addEventListener('close',()=>{closed=true;controller.abort();player.pause();if(localVideo)URL.revokeObjectURL(localVideo);if(first)celebrate()},{once:true})
 }
 document.addEventListener('click',e=>{if(e.target.closest('[data-a=videoGuide]'))videoGuide()})
