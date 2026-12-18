@@ -70,4 +70,4 @@ if(location.hash==='#feedback')feedback()
 if(location.hash==='#camera')camera()
 
 
-if(!['#feedback','#camera'].includes(location.hash))celebrate()
+

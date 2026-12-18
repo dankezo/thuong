@@ -21,7 +21,7 @@ function commit(msg='Đã lưu thay đổi'){
  localStorage.setItem(KEY,JSON.stringify(db));sheet.close();render();syncExtension();markDirty();toast(msg);checkNow()
 }
 function profile(){
- form('Hồ sơ hai đứa',`<div class="portraits"><img src="${look('boy')}.webp" alt="">${img('like')}<img src="${look('girl')}.webp" alt=""></div>`+btn('persona',icon('user-round')+' Info & avatar hai đứa','soft')+
+ form('Hồ sơ hai đứa',`<div class="portraits">${portrait('boy')}${img('like')}${portrait('girl')}</div>`+btn('persona',icon('user-round')+' Info & avatar hai đứa','soft')+
  field('Tên bạn','me',db.me,'text','required maxlength="28"')+field('Tên người yêu','her',db.her,'text','required maxlength="28"')+
  field('Ngày bắt đầu yêu','start',db.start,'date','required min="1900-01-01" max="'+today+'"')+check('ann','Tự thêm kỷ niệm mỗi năm vào lịch',db.ann),
  o=>{Object.assign(db,o,{ann:!!o.ann});commit()})

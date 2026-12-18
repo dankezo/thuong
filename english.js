@@ -70,6 +70,7 @@ return occurrences(db,today,add(today,400)).filter(e=>!e.sample&&e.lead>=0).map(
 ;
 const $=s=>document.querySelector(s), sheet=$('#sheet'), confirmBox=$('#ask'), account=document.querySelector('meta[name=account]').content, KEY='thuong-v2-'+account
 
+const hadNotebook=localStorage.getItem(KEY)!==null
 let db=JSON.parse(localStorage.getItem(KEY)||'null')||fresh()
 localStorage.setItem(KEY,JSON.stringify(db))
 const tabs={home:['house','Overview'],calendar:['calendar-heart','Calendar'],notes:['notebook-pen','Notes'],book:['book-heart','Notebook'],board:['globe','Feed']}
@@ -110,7 +111,7 @@ function home(up){
  const days=diff(today,db.start)
  return `<div class="topGrid"><section class="hero ${days>999?"big":""}">
  ${coverMarkup()}<div class="glints" aria-hidden="true"><i></i><i></i><i></i><i></i><b>♥</b><b>♥</b></div><div class="bubbles"><i></i><i></i><i></i></div>
- ${btn('profile',`<span class="faces"><img src="${look('boy')}.webp" alt=""><img src="${look('girl')}.webp" alt=""></span><span class="names">${h(db.me)} &amp; ${h(db.her)}</span>${icon('pencil',16)}`,'couple','Edit your profiles')}
+ ${btn('profile',`<span class="faces">${portrait('boy')}${portrait('girl')}</span><span class="names">${h(db.me)} &amp; ${h(db.her)}</span>${icon('pencil',16)}`,'couple','Edit your profiles')}
  <div class="counter"><strong>${days}</strong> <span>days together</span></div>
  <div class="since">${icon('calendar-days',19)} Since ${fmt(db.start)}</div>
  </section>
@@ -151,12 +152,13 @@ function book(){
 function render(){
  const up=occurrences(db,today,add(today,366)), weekday=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][dateObj(today).getDay()]
  const nav=Object.entries(tabs).map(([k,[i,t]])=>btn('nav:'+k,icon(i)+t,page===k?'active':'')).join('')
- $('header').innerHTML=`<div class="wrap">${btn('nav:home',img('logo')+'Thương','brand')}<nav>${nav}</nav><div class="actions">${ico('camera','camera','Photo guides','camHead')}${ico('search','search','Search')}${ico('alerts','bell','Notifications',up.some(e=>e.left<=7)&&db.seen!==today?'dot':'')}${btn('settings','<img src="'+look('boy')+'.webp" alt="">','avatar','Settings')}</div></div>`
+ $('header').innerHTML=`<div class="wrap">${btn('nav:home',img('logo')+'Thương','brand')}<nav>${nav}</nav><div class="actions">${ico('camera','camera','Photo guides','camHead')}${ico('search','search','Search')}${ico('alerts','bell','Notifications',up.some(e=>e.left<=7)&&db.seen!==today?'dot':'')}${btn('settings',portrait('boy'),'avatar','Settings')}</div></div>`
  $('main').innerHTML=`<div class="intro"><div><h1>${page==='home'?'Hi '+h(db.me)+'! <span>👋</span>':(tabs[page]?.[1]||'Contacts')}</h1>${page==='home'?'<p>'+dateObj(today).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'})+'</p>':''}</div>${btn('add',icon('plus',22)+'Add new','primary')}</div><div class="view">${page==='home'?home(up):page==='calendar'?calendar():page==='notes'?notesPage():page==='board'?boardPage():book()}</div>`
  updateCover()
 }
 function show(title,content,cls=''){
  window.releaseCamera?.();window.release3d?.()
+ delete sheet.dataset.menu
  sheet.className=cls
  sheet.innerHTML=`<div class="sheetHead"><h2>${title}</h2>${ico('close','x','Close')}</div><div class="sheetBody">${content}</div>`
  if(!sheet.open)sheet.showModal()
@@ -168,9 +170,7 @@ function confirmAction(title,desc,fn,yes='Delete'){
  confirmBox.showModal()
 }
 function options(rows){return rows.map(([a,i,t,sub])=>btn(a,(i.endsWith('.png')?img(i.split('.')[0]):icon(i,23))+`<span class="info"><b>${t}</b>${sub?'<small>'+sub+'</small>':''}</span>`,'option')).join('')}
-function settings(){
- show('Settings',options([['theme','palette',tr('Giao diện','Appearance'),tr('Màu sắc & hình nền','Colours & background')],['language','languages','Language · Ngôn ngữ',tr('English','Tiếng Việt')],['feedback','message-circle',tr('Góp ý cho Danny','Feedback for Danny'),tr('Liên hệ nhà phát triển','Developer contact')],['privacy','lock','Data & privacy','Stored only in this browser'],['legal','circle-help','Terms & contact','About the GitHub Pages demo'],['loginLab','key-round','Try sign-in','Sample email code, PIN and account linking'],['persona','user-round','Info'],['profile','heart','Our profiles',h(db.me)+' &amp; '+h(db.her)],['remind','bell-ring','Reminders','Browser, extension and email'],['edit:cycle','droplet','Cycle tracking',db.cycle?'On':'Off'],['export','download','Back up notebook','Download a JSON copy'],['import','upload','Restore notebook','Import a backup'],...(db.items.some(e=>e.sample)?[['clear','trash-2','Clear samples','Keep holidays and saved entries']]:[])] )+`<p class="hint">This Pages demo has no sign-in or sync. Back up before switching devices or clearing site data. Backups contain private notes.</p>`)
-}
+function settings(){settingsMenu()}
 function chooser(){
  show('Add new',`<div class="choices">${Object.entries(types).reverse().map(([k,v])=>btn('new:'+k,(k==='note'?icon('notebook-pen',32):k==='event'?icon('calendar-heart',34):img(k))+v,k)).join('')}</div>${btn('edit:cycle',icon('droplet')+' Cycle tracking','soft wide')}`)
 }
@@ -203,7 +203,7 @@ function commit(msg='Changes saved'){
  localStorage.setItem(KEY,JSON.stringify(db));sheet.close();render();syncExtension();markDirty();toast(msg);checkNow()
 }
 function profile(){
- form('Our profiles',`<div class="portraits"><img src="${look('boy')}.webp" alt="">${img('like')}<img src="${look('girl')}.webp" alt=""></div>`+btn('persona',icon('user-round')+' Profiles & avatars','soft')+
+ form('Our profiles',`<div class="portraits">${portrait('boy')}${img('like')}${portrait('girl')}</div>`+btn('persona',icon('user-round')+' Profiles & avatars','soft')+
  field('Your name','me',db.me,'text','required maxlength="28"')+field('Partner’s name','her',db.her,'text','required maxlength="28"')+
  field('Together since','start',db.start,'date','required min="1900-01-01" max="'+today+'"')+check('ann','Add our anniversary every year',db.ann),
  o=>{Object.assign(db,o,{ann:!!o.ann});commit()})
@@ -777,7 +777,7 @@ document.addEventListener('click',e=>{
  if(a==='privacy')show('On-device data','<p>The GitHub Pages demo uses sample data and saves changes in this browser. No real login or sync. Avoid entering personal information, especially health details or phone numbers.</p>'+legalLinks+btn('export','Back up notebook','soft wide')+btn('eraseLocal',icon('trash-2')+'Clear local data','soft wide'))
  if(a==='eraseLocal')confirmAction('Clear data on this device?','Clears the notebook, demo feed and preferences. Downloads, backups, Gmail tasks and other devices remain intact. Sample entries will reappear.',()=>{
  if(extensionHere)postSchedule([])
- localStorage.removeItem(coverStorage());localStorage.removeItem(prefKey);sessionStorage.removeItem(prefKey);localStorage.removeItem(KEY);localStorage.removeItem(boardKey);sessionStorage.removeItem('thuong-login-lab-v1')
+ for(const key of ['-pic-boy','-pic-girl','-welcome','-milestone'])localStorage.removeItem(KEY+key);sessionStorage.removeItem(bannerKey);localStorage.removeItem(coverStorage());localStorage.removeItem(prefKey);sessionStorage.removeItem(prefKey);localStorage.removeItem(KEY);localStorage.removeItem(boardKey);sessionStorage.removeItem('thuong-login-lab-v1')
  setTimeout(()=>location.reload(),180)
  })
 })

@@ -26,14 +26,14 @@ function updateCover(){
  reposition();resizeHero=new ResizeObserver(reposition);resizeHero.observe(pic.parentElement)
 }
 function editCover(){
- const hero=$('.hero'),ratio=hero.clientWidth/hero.clientHeight
+ const hero=$('.hero'),ratio=hero?hero.clientWidth/hero.clientHeight:(innerWidth<=600?1.9:2.8)
  let o=readCover()
  show(tr('Ảnh bìa hai đứa','Our cover photo'),'<div class="editPhoto"><div class="cropBox"><img alt="" draggable="false"><div><b>'+h(db.me)+' &amp; '+h(db.her)+'</b><strong>'+diff(today,db.start)+'</strong>'+tr('ngày bên nhau','days together')+'</div></div><input type="file" accept="image/*" hidden id="coverFile"><div class="choicesBg">'+btn('chooseCover',icon('image',18)+tr('Chọn ảnh','Choose photo'))+btn('resetCrop',tr('Căn giữa','Centre'))+btn('resetCover',tr('Hai bé slime','Slimes'))+'</div><label>'+tr('Thu phóng','Zoom')+'<input type="range" id="zoomCover" min="1" max="4" step=".01" value="1"></label><small>'+tr('Kéo ảnh để căn khung. Ảnh bìa chỉ lưu trên trình duyệt này.','Drag to reframe. Your cover stays in this browser.')+'</small><div class="buttons">'+btn('close',tr('Hủy','Cancel'),'soft')+btn('saveCover',tr('Lưu ảnh bìa','Save cover'),'primary')+'</div></div>','coverEditor')
  const box=$('.cropBox'),img=box.querySelector('img'),root=$('.editPhoto'),zoom=$('#zoomCover'),input=$('#coverFile'),save=root.querySelector('[data-a=saveCover]')
  box.style.aspectRatio=ratio
  let space,drag
  function paint(){
- img.hidden=!o;zoom.disabled=!o;box.classList.toggle('cropping',!!o)
+ img.hidden=!o;zoom.disabled=!o;root.querySelector('[data-a=resetCrop]').disabled=!o;root.querySelector('[data-a=resetCover]').disabled=!o;box.classList.toggle('cropping',!!o)
  zoom.value=o?.zoom||1
  if(o){
  if(img.getAttribute('src')!==o.src)img.src=o.src

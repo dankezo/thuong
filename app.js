@@ -1,5 +1,6 @@
 const $=s=>document.querySelector(s), sheet=$('#sheet'), confirmBox=$('#ask'), account=document.querySelector('meta[name=account]').content, KEY='thuong-v2-'+account
 
+const hadNotebook=localStorage.getItem(KEY)!==null
 let db=JSON.parse(localStorage.getItem(KEY)||'null')||fresh()
 localStorage.setItem(KEY,JSON.stringify(db))
 const tabs={home:['house','Tổng quan'],calendar:['calendar-heart','Lịch'],notes:['notebook-pen','Ghi chú'],book:['book-heart','Sổ tay'],board:['globe','Bảng tin']}
@@ -40,7 +41,7 @@ function home(up){
  const days=diff(today,db.start)
  return `<div class="topGrid"><section class="hero ${days>999?"big":""}">
  ${coverMarkup()}<div class="glints" aria-hidden="true"><i></i><i></i><i></i><i></i><b>♥</b><b>♥</b></div><div class="bubbles"><i></i><i></i><i></i></div>
- ${btn('profile',`<span class="faces"><img src="${look('boy')}.webp" alt=""><img src="${look('girl')}.webp" alt=""></span><span class="names">${h(db.me)} &amp; ${h(db.her)}</span>${icon('pencil',16)}`,'couple','Sửa hồ sơ hai đứa')}
+ ${btn('profile',`<span class="faces">${portrait('boy')}${portrait('girl')}</span><span class="names">${h(db.me)} &amp; ${h(db.her)}</span>${icon('pencil',16)}`,'couple','Sửa hồ sơ hai đứa')}
  <div class="counter"><strong>${days}</strong> <span>ngày bên nhau</span></div>
  <div class="since">${icon('calendar-days',19)} Từ ngày ${fmt(db.start)}</div>
  </section>
@@ -81,12 +82,13 @@ function book(){
 function render(){
  const up=occurrences(db,today,add(today,366)), weekday=['Chủ nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'][dateObj(today).getDay()]
  const nav=Object.entries(tabs).map(([k,[i,t]])=>btn('nav:'+k,icon(i)+t,page===k?'active':'')).join('')
- $('header').innerHTML=`<div class="wrap">${btn('nav:home',img('logo')+'Thương','brand')}<nav>${nav}</nav><div class="actions">${ico('camera','camera','Khung chụp ảnh','camHead')}${ico('search','search','Tìm kiếm')}${ico('alerts','bell','Thông báo',up.some(e=>e.left<=7)&&db.seen!==today?'dot':'')}${btn('settings','<img src="'+look('boy')+'.webp" alt="">','avatar','Cài đặt')}</div></div>`
+ $('header').innerHTML=`<div class="wrap">${btn('nav:home',img('logo')+'Thương','brand')}<nav>${nav}</nav><div class="actions">${ico('camera','camera','Khung chụp ảnh','camHead')}${ico('search','search','Tìm kiếm')}${ico('alerts','bell','Thông báo',up.some(e=>e.left<=7)&&db.seen!==today?'dot':'')}${btn('settings',portrait('boy'),'avatar','Cài đặt')}</div></div>`
  $('main').innerHTML=`<div class="intro"><div><h1>${page==='home'?'Chào '+h(db.me)+'! <span>👋</span>':(tabs[page]?.[1]||'Danh bạ')}</h1>${page==='home'?'<p>'+weekday+', '+ +today.slice(-2)+' tháng '+ +today.slice(5,7)+', '+today.slice(0,4)+'</p>':''}</div>${btn('add',icon('plus',22)+'Thêm mới','primary')}</div><div class="view">${page==='home'?home(up):page==='calendar'?calendar():page==='notes'?notesPage():page==='board'?boardPage():book()}</div>`
  updateCover()
 }
 function show(title,content,cls=''){
  window.releaseCamera?.();window.release3d?.()
+ delete sheet.dataset.menu
  sheet.className=cls
  sheet.innerHTML=`<div class="sheetHead"><h2>${title}</h2>${ico('close','x','Đóng')}</div><div class="sheetBody">${content}</div>`
  if(!sheet.open)sheet.showModal()
@@ -98,9 +100,7 @@ function confirmAction(title,desc,fn,yes='Xóa'){
  confirmBox.showModal()
 }
 function options(rows){return rows.map(([a,i,t,sub])=>btn(a,(i.endsWith('.png')?img(i.split('.')[0]):icon(i,23))+`<span class="info"><b>${t}</b>${sub?'<small>'+sub+'</small>':''}</span>`,'option')).join('')}
-function settings(){
- show('Cài đặt',options([['theme','palette',tr('Giao diện','Appearance'),tr('Màu sắc & hình nền','Colours & background')],['language','languages','Language · Ngôn ngữ',tr('English','Tiếng Việt')],['feedback','message-circle',tr('Góp ý cho Danny','Feedback for Danny'),tr('Liên hệ nhà phát triển','Developer contact')],['privacy','lock','Dữ liệu & quyền riêng tư','Chỉ lưu trên trình duyệt này'],['legal','circle-help','Điều khoản & liên hệ','Thông tin bản GitHub Pages'],['loginLab','key-round','Đăng nhập thử','Mã email, mã mở sổ và liên kết mẫu'],['persona','user-round','Info'],['profile','heart','Hồ sơ hai đứa',h(db.me)+' &amp; '+h(db.her)],['remind','bell-ring','Nhắc lịch','Trình duyệt, tiện ích và email'],['edit:cycle','droplet','Theo dõi chu kỳ',db.cycle?'Đang bật':'Đang tắt'],['export','download','Sao lưu dữ liệu','Tải bản sao JSON về máy'],['import','upload','Khôi phục dữ liệu','Nhập từ bản sao lưu'],...(db.items.some(e=>e.sample)?[['clear','trash-2','Xóa dữ liệu mẫu','Giữ ngày lễ và các mục bạn đã lưu']]:[])] )+`<p class="hint">Bản Pages không có tài khoản hay đồng bộ. Hãy sao lưu trước khi đổi máy hoặc xóa dữ liệu web. Tệp sao lưu chứa cả các ghi chú riêng tư.</p>`)
-}
+function settings(){settingsMenu()}
 function chooser(){
  show('Thêm mới',`<div class="choices">${Object.entries(types).reverse().map(([k,v])=>btn('new:'+k,(k==='note'?icon('notebook-pen',32):k==='event'?icon('calendar-heart',34):img(k))+v,k)).join('')}</div>${btn('edit:cycle',icon('droplet')+' Theo dõi chu kỳ','soft wide')}`)
 }
