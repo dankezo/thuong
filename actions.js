@@ -74,7 +74,7 @@ function alertList(){
 function notifySettings(){
  form('Nhắc lịch',field('Giờ nhắc theo giờ địa phương','at',db.at,'time','required')+check('notify','Thông báo khi mở web',db.notify)+check('ext','Nhắc qua tiện ích Chrome / Edge',db.ext)+
  '<p class="hint">Tiện ích có thể nhắc khi đóng tab và trình duyệt vẫn chạy. Chỉ gửi lịch nhắc trong 365 ngày tới, không gửi ghi chú hoặc dữ liệu mẫu.</p>'+
- options([['extension','download','Tải tiện ích','Chrome / Edge trên máy tính'],['email','mail','Nhắc qua email','Địa chỉ nhận và giờ gửi']]),async o=>{
+ options([['extension','download','Tải tiện ích','Chrome / Edge trên máy tính'],mailReady?['email','mail','Nhắc qua email','Địa chỉ nhận và giờ gửi']:['calendarFile','calendar-days',tr('Lịch điện thoại','Phone calendar'),tr('Tải tệp .ics','Download .ics')]]),async o=>{
  if(o.notify&&(!('Notification' in window)||await Notification.requestPermission()!=='granted')){toast('Trình duyệt chưa cho phép thông báo');return}
  let disable=db.ext&&!o.ext
  db.at=o.at;db.notify=!!o.notify;db.ext=!!o.ext

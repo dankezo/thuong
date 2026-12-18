@@ -256,7 +256,7 @@ function alertList(){
 function notifySettings(){
  form('Reminders',field('Local reminder time','at',db.at,'time','required')+check('notify','Notify while the site is open',db.notify)+check('ext','Chrome / Edge extension reminders',db.ext)+
  '<p class="hint">The extension works while your browser is running, even with the tab closed. Only reminders for the next 365 days are shared, excluding notes and samples.</p>'+
- options([['extension','download','Download extension','Chrome / Edge on desktop'],['email','mail','Email reminders','Email address and delivery time']]),async o=>{
+ options([['extension','download','Download extension','Chrome / Edge on desktop'],mailReady?['email','mail','Email reminders','Email address and delivery time']:['calendarFile','calendar-days',tr('Lịch điện thoại','Phone calendar'),tr('Tải tệp .ics','Download .ics')]]),async o=>{
  if(o.notify&&(!('Notification' in window)||await Notification.requestPermission()!=='granted')){toast('Browser notifications are blocked');return}
  let disable=db.ext&&!o.ext
  db.at=o.at;db.notify=!!o.notify;db.ext=!!o.ext

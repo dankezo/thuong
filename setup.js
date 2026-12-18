@@ -36,7 +36,8 @@ function settingsMenu(group=''){
  ['cover','image',tr('Ảnh bìa đếm ngày','Day counter cover')],
  ['language','languages','Language · Ngôn ngữ',tr('Đổi sang English','Switch to Tiếng Việt')]]],
  alerts:['bell-ring',tr('Lịch & lời nhắc','Calendar & reminders'),tr('Thông báo và chu kỳ','Notifications and cycle'),[
- ['remind','bell-ring',tr('Nhắc lịch','Reminders'),tr('Trình duyệt, tiện ích và email','Browser, extension and email')],
+ ['remind','bell-ring',tr('Nhắc lịch','Reminders'),tr('Giờ nhắc và thông báo trình duyệt','Time and browser alerts')],
+ ['calendarFile','calendar-days',tr('Thêm vào lịch điện thoại','Add to phone calendar'),tr('Nhắc khi đóng web · Tệp .ics','Alerts when closed · .ics file')],
  ['edit:cycle','droplet',tr('Theo dõi chu kỳ','Cycle tracking'),db.cycle?tr('Đang bật','On'):tr('Đang tắt','Off')]]],
  data:['lock',tr('Tài khoản & dữ liệu','Account & data'),cloudEnabled?syncStatus():tr('Đăng nhập thử và sao lưu','Sign-in demo and backups'),[
  ['loginLab','key-round',tr('Đăng nhập thử','Sign-in demo'),tr('Mã PIN và tài khoản liên kết','PIN and linked accounts')],

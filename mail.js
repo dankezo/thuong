@@ -1,5 +1,5 @@
 function alertTools(){
- return '<div class="alertShortcuts">'+btn('remind',icon('bell-ring',17)+tr('Giờ nhắc','Reminder time'),'soft')+btn('email',icon('mail',17)+tr('Nhắc qua email','Email reminders'),'soft')+'</div>'
+ return '<div class="alertShortcuts">'+btn('remind',icon('bell-ring',17)+tr('Giờ nhắc','Reminder time'),'soft')+(mailReady?btn('email',icon('mail',17)+tr('Nhắc qua email','Email reminders'),'soft'):btn('calendarFile',icon('calendar-days',17)+tr('Lịch điện thoại','Phone calendar'),'soft'))+'</div>'
 }
 function emailKey(){return KEY+'-mail'}
 function mailState(){try{return JSON.parse(localStorage.getItem(emailKey())||'null')}catch{return null}}
