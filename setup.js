@@ -41,7 +41,7 @@ function settingsMenu(group=''){
  data:['lock',tr('Tài khoản & dữ liệu','Account & data'),cloudEnabled?syncStatus():tr('Đăng nhập thử và sao lưu','Sign-in demo and backups'),[
  ['loginLab','key-round',tr('Đăng nhập thử','Sign-in demo'),tr('Mã PIN và tài khoản liên kết','PIN and linked accounts')],
  cloudEnabled?['cloud','globe',tr('Tài khoản & đồng bộ','Account & sync'),syncStatus()]:['privacy','lock',tr('Dữ liệu & quyền riêng tư','Data & privacy'),tr('Chỉ lưu trên trình duyệt này','Stored only in this browser')],
- ['export','download',tr('Sao lưu dữ liệu','Back up notebook'),tr('Tải tệp JSON có cả nội dung riêng tư','Download JSON, including private notes')],
+ ['export','download',tr('Sao lưu dữ liệu','Back up notebook'),tr('Tệp JSON chưa mã hóa, không gồm ảnh và giao diện','Unencrypted JSON, excluding photos and theme')],
  ['import','upload',tr('Khôi phục dữ liệu','Restore notebook'),tr('Nhập từ bản sao lưu','Import a backup')],
  ...(db.items.some(x=>x.sample)?[['clear','trash-2',tr('Xóa dữ liệu mẫu','Remove samples'),tr('Giữ ngày lễ và các mục bạn đã lưu','Keep holidays and saved entries')]]:[])]],
  help:['message-circle',tr('Hướng dẫn & hỗ trợ','Help & support'),tr('Video hướng dẫn, góp ý và liên hệ','Video tour and feedback'),[

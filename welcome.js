@@ -34,7 +34,7 @@ function welcomeTour(replay=false){
  check('ann',tr('Thêm kỷ niệm hằng năm vào lịch','Add our anniversary to the calendar'),draft.ann)+
  '<div class="tourTip">'+icon('notebook-pen')+'<span>'+tr('Bạn có thể đổi tên và ngày này trong Cài đặt → Hồ sơ.','Change these details anytime in Settings → Profile.')+'</span></div>'
  const actions='<div class="tourActions">'+(step?btn('tourBack',icon('chevron-left',18)+tr('Quay lại','Back'),'soft'):'')+'<button class="primary" type="submit">'+(step?tr('Xem hướng dẫn','Watch guide'):tr('Tiếp tục','Continue'))+icon('chevron-right',18)+'</button></div>'
- show('Thương',badge+'<form class="tourForm">'+progress+(step?second:first)+actions+btn('tourSkip',brandNew?tr('Xem bản mẫu','Explore the demo'):tr('Bỏ qua','Skip'),'link')+'</form>','tour')
+ show('Thương',badge+'<form class="tourForm">'+progress+(step?second:first)+actions+(!step&&brandNew?btn('import',icon('upload',16)+tr(' Khôi phục từ bản sao lưu',' Restore a backup'),'link'):'')+btn('tourSkip',brandNew?tr('Xem bản mẫu','Explore the demo'):tr('Bỏ qua','Skip'),'link')+'</form>','tour')
  const f=$('.tourForm')
  sheet.setAttribute('aria-labelledby','tourTitle');$('#tourTitle').tabIndex=-1;$('#tourTitle').focus({preventScroll:true})
  f.onsubmit=e=>{

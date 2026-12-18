@@ -7,12 +7,14 @@
 #eventChoices button{font-size:1.24rem;aspect-ratio:1;min-height:35px;border-radius:11px}
 #eventChoices button:is(:hover,[aria-pressed=true]){background:white;box-shadow:0 0 0 1px var(--blue)}
 #eventChoices .defaultEmoji{grid-column:1/-1;aspect-ratio:auto;min-height:31px;font-size:.88rem;color:var(--blue)}
-#sheet.tourPlayer{width:min(96vw,468px);max-height:96dvh}
+#sheet.tourPlayer{width:min(100vw,468px);margin-inline:auto;max-height:96dvh}
 .tourPlayer .sheetHead h2{font-size:1.2rem}
 .guideBody video{display:block;aspect-ratio:4/5;width:100%;max-height:calc(92dvh - 264px);background:#edf6ff;border-radius:22px;object-fit:contain}
-.jumpChapters{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:14px}
-.jumpChapters button{font-size:.84rem;padding:7px 10px;color:var(--muted);background:#f1f6fc;border-radius:20px}
+.jumpChapters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:12px;container-type:inline-size}
+.jumpChapters button{display:flex;align-items:center;justify-content:center;flex-direction:column;min-width:0;min-height:55px;gap:4px;padding:6px 0;color:var(--muted);background:#f1f6fc;border-radius:15px;font-size:clamp(.68rem,3.45cqi,.81rem);line-height:1.25;transition:background .2s,color .2s}
+.jumpChapters span{white-space:nowrap}
 .jumpChapters [aria-pressed=true]{color:white;background:var(--blue)}
+@container (max-width:297px){.jumpChapters button{min-height:44px}.jumpChapters span{display:none}}
 .alertShortcuts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 19px}
 .alertShortcuts .soft{font-size:.91rem;white-space:normal;padding:12px 7px;gap:7px}
 @media(max-width:410px){#eventChoices{grid-template-columns:repeat(6,minmax(0,1fr))}.miniMonth .dayStamp .eventEmoji{font-size:11px!important}}
@@ -20,3 +22,4 @@
 @media(max-width:365px){.grid .dayStamp em{display:none}.grid button.hasItem{gap:0}}
 
 .mailPreview{display:grid;gap:8px;padding:16px;margin:16px 0;border:1px solid var(--border);border-radius:18px;background:#f7fbff}.mailPreview small{color:var(--blue)}#mailResult{color:#9c355e}#mailResult:empty{display:none}.guideBody{display:grid;grid-template-columns:100%;justify-items:stretch}.guideBody video{margin:auto}.guideBody .primary{margin-top:12px}.tourPlayer .sheetHead{padding-top:14px}.eventField .eventEmoji{flex-shrink:0}#eventChoices button{overflow:hidden}
+.tourForm button[data-a=import]{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin:8px auto 0}

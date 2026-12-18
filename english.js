@@ -330,9 +330,13 @@ document.addEventListener('input',e=>{
 $('#import').onchange=async e=>{
  let file=e.target.files[0];if(!file)return;e.target.value=''
  try{
- const x=JSON.parse(await file.text()),valid=s=>typeof s==='string'&&/^\d{4}-\d\d-\d\d$/.test(s)&&iso(dateObj(s))===s
- if(!Array.isArray(x.items)||!valid(x.start)||x.start>today||typeof x.me!=='string'||typeof x.her!=='string'||!/^\d\d:\d\d$/.test(x.at)||x.cycle&&(!Number.isInteger(x.cycle.interval)||x.cycle.interval<1||!valid(x.cycle.date))||!x.items.every(v=>Object.hasOwn(types,v.type)&&typeof v.title==='string'&&/^[a-f0-9-]{36}$/.test(v.id)&&(v.type!=='event'||valid(v.date)&&Object.hasOwn(kinds,v.kind)&&['month','year','none'].includes(v.repeat))&&(!v.phone||typeof v.phone==='string')))throw Error()
- confirmAction('Replace data?','The backup will replace entries on this device.',()=>{db={...x,notify:db.notify,ext:db.ext,sent:[]};commit('Restored')},'Restore')
+ if(file.size>5*1024*1024)throw Error()
+ const x=JSON.parse(await file.text(),(key,value)=>{
+ if(['__proto__','constructor','prototype','toString','valueOf'].includes(key))throw Error()
+ return value
+ }),valid=s=>typeof s==='string'&&/^\d{4}-\d\d-\d\d$/.test(s)&&iso(dateObj(s))===s
+ if(!validBackupFields(x,valid)||!valid(x.start)||x.start>today||typeof x.me!=='string'||typeof x.her!=='string'||!/^\d\d:\d\d$/.test(x.at)||x.cycle&&(!Number.isInteger(x.cycle.interval)||x.cycle.interval<1||!valid(x.cycle.date))||!x.items.every(v=>Object.hasOwn(types,v.type)&&typeof v.title==='string'&&/^[a-f0-9-]{36}$/.test(v.id)&&(v.type!=='event'||valid(v.date)&&Object.hasOwn(kinds,v.kind)&&['month','year','none'].includes(v.repeat))&&(!v.phone||typeof v.phone==='string')))throw Error()
+ confirmAction('Replace data?','The backup will replace entries on this device.',()=>{const old=db;db={...x,notify:old.notify,ext:old.ext,sent:[]};try{localStorage.setItem(KEY,JSON.stringify(db))}catch{db=old;return toast(tr('Không đủ dung lượng để khôi phục','Not enough space to restore'))}localStorage.setItem(welcomeKey,'1');commit('Restored')},'Restore')
  }catch{toast('Could not read backup')}
 }
 for(let dialog of [sheet,confirmBox])dialog.onclick=e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}}
