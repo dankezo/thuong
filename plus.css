@@ -160,3 +160,21 @@ nav button svg{display:block}nav button{gap:3px;font-size:.76rem;padding:9px 1px
 @media(min-width:791px) and (max-width:930px){nav button svg{display:none}}
 @media(max-width:370px){.actions{gap:4px}.brand{font-size:1.24rem}.brand img{width:32px}.camHead{display:inline-flex}.dock{overflow:auto}.hero .counter strong{font-size:3rem}.grid{gap:1px}.tile b{font-size:.92rem}}
 
+
+.duo{grid-template-columns:.94fr 1.02fr 1.04fr}
+.duo .scratch{display:flex}
+.duo .scratch textarea{border:1px solid #dcecff;background:repeating-linear-gradient(#f6fbff 0 29px,#d7eaff 29px 30px);line-height:30px;padding-top:5px}
+.duo .scratch textarea:focus{border-color:#3a8bfa}
+@media(min-width:791px) and (max-width:1250px){
+ .duo{grid-template-columns:1fr 1.1fr}
+ .duo .book{grid-column:1/-1}
+ .duo .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .duo .tile{min-height:88px}
+}
+@media(max-width:790px){
+ .duo .scratch textarea{height:102px;min-height:102px;flex:none}
+ .duo .scratch{padding:14px 16px}
+ .duo .scratch .heading{margin-bottom:7px}
+ .duo .scratch .bar{margin:8px 0 0}
+ .duo .events{max-height:207px}
+}

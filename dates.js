@@ -1,3 +1,4 @@
+const exampleLabels={"New Year’s Day":"Tết Dương lịch","Valentine’s Day":"Lễ Tình nhân","International Women’s Day":"Quốc tế Phụ nữ","International Day of Happiness":"Quốc tế Hạnh phúc","Labour Day":"Quốc tế Lao động","Children’s Day":"Quốc tế Thiếu nhi","Friendship Day":"Quốc tế Tình bạn","Vietnamese Women’s Day":"Ngày Phụ nữ Việt Nam","International Men’s Day":"Quốc tế Nam giới","Christmas":"Giáng sinh","Less ice, 30% sugar, extra oat milk":"Ít đá, 30% đường, thêm sữa yến mạch","Instax Mini camera":"Máy ảnh Instax Mini","Pastel blue, remember extra film":"Màu xanh pastel, nhớ mua thêm phim","2,100,000 VND":"2.100.000 đ","She loves burrata pizza. Book a window table":"Thích pizza phô mai burrata, đặt bàn sát cửa sổ","8 Thu Khoa Huan, District 1, HCMC":"8 Thủ Khoa Huân, Quận 1, TP.HCM","Spring onions":"Hành lá","Ask the restaurant when ordering pho":"Nhớ dặn quán khi gọi phở","White tulips":"Hoa tulip trắng","Small bouquet in brown paper":"Thích bó nhỏ, gói giấy nâu","Tabby cats":"Mèo mướp","Visit a cat café this weekend":"Muốn đi cà phê mèo vào cuối tuần","Strong perfume":"Mùi nước hoa nồng","Light green tea scents":"Ưu tiên mùi trà xanh nhẹ","Egg coffee":"Cà phê trứng","Try it on a rainy day":"Thử vào hôm trời mưa","Giang Café, Hanoi":"Cà phê Giảng, Hà Nội","Wireless earbuds":"Tai nghe không dây","Small, with noise cancellation":"Chọn loại nhỏ, có chống ồn","Aunt Mai":"Cô Mai","Loves lotus tea":"Thích trà sen","Best friend since high school":"Bạn thân từ cấp ba","Weekend date":"Hẹn hò cuối tuần","Book ahead, pick her up at 18:30":"Đặt chỗ trước, đón em lúc 18:30","An’s birthday":"Sinh nhật An","Order strawberry cake and flowers":"Đặt bánh kem dâu và chuẩn bị hoa","Anniversary of our first meeting":"Kỷ niệm lần đầu gặp","Revisit the old café":"Cùng trở lại quán cà phê cũ"}
 const pad=n=>String(n).padStart(2,'0'), iso=d=>[d.getFullYear(),pad(d.getMonth()+1),pad(d.getDate())].join('-')
 let today=iso(new Date())
 const dateObj=s=>new Date(s+'T12:00:00'), add=(s,n)=>{let d=dateObj(s); d.setDate(d.getDate()+n);return iso(d)}
@@ -27,12 +28,24 @@ sample('event','Kỷ niệm lần đầu gặp','Cùng trở lại quán cà ph�
 data.items.push(...holidays.map(([md,title])=>({id:uid(),type:'event',kind:'holiday',title,date:today.slice(0,4)+'-'+md,repeat:'year',lead:1})))
 return data
 }
+// Translate only bundled examples and default holidays for display.
+function localizedEntry(item){
+ if(!item.sample&&item.kind!=='holiday')return item
+ let copy={...item}
+ for(let key of ['title','note','price','address']){
+ let term=item[key]
+ if(!term)continue
+ let hasPeriod=term.endsWith('.'),s=hasPeriod?term.slice(0,-1):term
+ if(Object.hasOwn(exampleLabels,s))copy[key]=exampleLabels[s]+(hasPeriod?'.':'')
+ }
+ return copy
+}
 function allEvents(db){
  let list=db.items.filter(i=>i.type==='event'||i.type==='note'&&i.date)
  if(db.persona?.birth&&db.persona.birthday)list.push({id:'birth',type:'event',kind:'cake',date:db.persona.birth,title:'Sinh nhật '+db.her,lead:3,repeat:'year'})
  if(db.ann)list.push({id:'ann',type:'event',title:db.annTitle||'Kỷ niệm ngày yêu',date:db.start,repeat:'year',kind:'love',lead:db.annLead??1,note:db.annNote})
  if(db.cycle)list.push({...db.cycle,id:'cycle',type:'event',kind:'cycle',repeat:'period',title:db.cycle.title||'Kỳ kinh dự kiến'})
- return list
+ return list.map(localizedEntry)
 }
 function occurrences(db,from,to){
  let list=[]

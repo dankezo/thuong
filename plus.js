@@ -1,8 +1,8 @@
 const glyphs=['💙','📝','🌷','🍓','☕','🍜','🎀','🎂','📍','🎬','🧸','🎵','📷','💌','🌙','💡','🐾','✈️','🎓','🌊']
 const outfits=['Đến lớp','Hoodie','Blazer','Dạo phố','Ôm mèo']
-function look(sex){let n=Number(db.persona?.[sex]);return sex+(n>=1&&n<=5&&Number.isInteger(n)?n:3)}
+function look(sex){let n=Number(db.persona?.[sex]);return sex+(n>=1&&n<=5&&Number.isInteger(n)?n:2)}
 function dock(){
-return '<div class="dock">'+[["persona","user-round","Info"],["edit:cycle","droplet","Chu kỳ"],["nav:people","users-round","Người thân"]].map(([a,i,label])=>btn(a,icon(i,19)+label)).join('')+'</div>'
+return '<div class="dock">'+[["persona","user-round","Info"],["edit:cycle","droplet","Chu kỳ"],["nav:people","users-round","Danh bạ"]].map(([a,i,label])=>btn(a,icon(i,19)+label)).join('')+'</div>'
 }
 function miniMonth(){
  let cur=dateObj(today),m=cur.getMonth(),y=cur.getFullYear(),first=iso(new Date(y,m,1)),start=add(first,-((dateObj(first).getDay()+6)%7))
@@ -16,7 +16,7 @@ function popCalendar(day){
  selected=day;month=day.slice(0,7);calMode='month';show('Lịch',calendar(),'fullCalendar')
 }
 function quickPanel(){
-return '<section class="panel scratch">'+heading('notebook-pen','Ghi nhanh',ico('quick','expand','Mở tờ ghi nhanh'))+'<textarea id="scratch" placeholder="Vừa nhớ ra điều gì về nàng?" maxlength="8000">'+h(db.quick)+'</textarea><div class="bar"><small id="saveState">Tự động lưu</small>'+link('fileQuick','Tách thành ghi chú')+'</div></section>'
+return '<section class="panel scratch">'+heading('notebook-pen','Ghi nhanh',ico('quick','expand','Mở tờ ghi nhanh'))+'<textarea id="scratch" aria-label="Ghi nhanh" placeholder="Vừa nhớ ra điều gì về nàng?" maxlength="8000">'+h(db.quick)+'</textarea><div class="bar"><small data-save>Tự động lưu</small>'+link('fileQuick','Tách thành ghi chú')+'</div></section>'
 }
 function noteCard(e){
  return `<article class="entry"><button data-a="edit:${h(e.id)}" class="entryMain"><span class="entryhead"><span class="mini blue">${h(e.emoji)}</span><span class="info"><small>${e.date?fmt(e.date):'Ghi chú'}</small><b>${h(e.title)}</b></span>${icon('pencil',17)}</span><span class="note">${h(e.note)}</span></button></article>`
@@ -101,8 +101,12 @@ let saveTimer
 document.addEventListener('input',e=>{
  if(e.target.id==='noteFilter')$('#noteList').innerHTML=noteList(e.target.value)
  if(['scratch','scratchLarge'].includes(e.target.id)){
- db.quick=e.target.value;localStorage.setItem(KEY,JSON.stringify(db));markDirty(true)
- if($('#saveState'))$('#saveState').textContent='Đã lưu trên máy'
+ db.quick=e.target.value
+ const other=document.querySelector(e.target.id==='scratch'?'#scratchLarge':'#scratch')
+ if(other)other.value=db.quick
+ const status=document.querySelectorAll('[data-save]')
+ try{localStorage.setItem(KEY,JSON.stringify(db));markDirty(true);status.forEach(el=>el.textContent='Đã lưu trên máy')}
+ catch{status.forEach(el=>el.textContent='Chưa lưu · Hãy sao chép trước khi rời trang')}
  }
 })
 document.addEventListener('click',e=>{

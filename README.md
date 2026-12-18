@@ -2,7 +2,11 @@
 
 [Mở bản trải nghiệm](https://dankezo.github.io/thuong/) · [Quyền riêng tư](https://dankezo.github.io/thuong/quyen-rieng-tu.html) · [Điều khoản](https://dankezo.github.io/thuong/dieu-khoan.html) · [Liên hệ](https://dankezo.github.io/thuong/lien-he.html) · [Rà soát thủ tục](https://dankezo.github.io/thuong/thu-tuc.html)
 
-Ứng dụng tĩnh tiếng Việt để thử lịch kỷ niệm, sổ tay, hồ sơ chibi, ghi chú, địa điểm và khung chụp ảnh. Dùng thông tin giả để trải nghiệm. Không gửi thông tin cá nhân vào Issues hay commit.
+Ứng dụng miễn phí hỗ trợ tiếng Việt và tiếng Anh để thử lịch kỷ niệm, sổ tay, hồ sơ chibi, ghi chú, địa điểm và khung chụp ảnh. Dùng thông tin giả để trải nghiệm. Không gửi thông tin cá nhân vào Issues hay commit.
+
+## [Thử đăng nhập](https://dankezo.github.io/thuong/dang-nhap.html)
+
+Hộp thư, liên kết mạng xã hội và mã mở tài khoản đều là mô phỏng trên thẻ hiện tại. Không nhập mã thật. Sổ tay chính không bị khóa hoặc ghi đè khi đổi cách đăng nhập thử.
 
 ## Dữ liệu
 
@@ -17,3 +21,12 @@ Rê chuột, dùng phím Tab hoặc chạm vào ngày để xem sự kiện và 
 Chạy `python -m http.server 8080 --bind 127.0.0.1` tại thư mục dự án và mở http://127.0.0.1:8080. Để kiểm tra tiện ích, giải nén Thuong-extension.zip và dùng chức năng tải tiện ích đã giải nén của Chrome/Edge. Tiện ích chỉ kết nối với địa chỉ Pages chính thức ở trên. Mã nguồn nằm trong thư mục extension.
 
 Các tệp Lucide.txt, Nunito.txt, Three.txt và Meshoptimizer.txt chứa giấy phép của thư viện. Việc xem kho công khai không đồng nghĩa với việc được cấp quyền phân phối lại các model và tài sản đồ họa.
+
+
+## Máy ảnh và giao diện
+
+[Chọn mẫu](https://dankezo.github.io/thuong/#camera) trong 98 ảnh minh họa AI. Chọn một ảnh để mở camera và đổi mẫu bằng dải ảnh bên dưới. Căn tự động là tùy chọn, tải MediaPipe từ cùng trang khi bật lần đầu. Mô hình tách người khỏi nền trên thiết bị để gợi ý bố cục. Nếu khung hình tối, chủ thể quá xa hoặc có nhiều người, hãy tự căn theo đường viền. Hướng máy phụ thuộc cảm biến và quyền thiết bị.
+
+Chọn ảnh đại diện để đổi ngôn ngữ, màu và nền hoặc [góp ý](https://dankezo.github.io/thuong/#feedback) bằng ứng dụng email. Giao diện và ảnh nền lưu riêng trên trình duyệt, không đưa vào bản xuất sổ tay. Ngôn ngữ mặc định là tiếng Việt. Các văn bản pháp lý bằng tiếng Việt.
+
+MediaPipe Tasks Vision và mô hình Selfie Segmenter của Google nằm trong vision, kèm LICENSE và NOTICE. Biểu tượng dịch vụ đăng nhập dùng Simple Icons, xem Simple-Icons.txt.

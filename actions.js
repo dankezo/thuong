@@ -30,7 +30,7 @@ function edit(type,id,fromDay){
  if(type==='note')return noteEditor(id)
  if(id==='cycle')return cyclePanel()
  const old=get(id)||{},cycle=id==='cycle',ann=id==='ann'
- let body='',title=(id?'Chỉnh sửa':'Thêm')+' '+types[type].toLowerCase()
+ let body='',title=(id?'Chỉnh sửa':'Thêm')+' '+(type==='person'?'liên hệ':types[type].toLowerCase())
  if(cycle)title=db.cycle?'Chỉnh chu kỳ':'Thêm chu kỳ'
  if(ann)title='Kỷ niệm ngày yêu'
  if(old.sample)body+='<p class="hint">Mục mẫu sẽ thành mục cá nhân khi bạn lưu.</p>'
@@ -132,6 +132,7 @@ document.addEventListener('click',async e=>{
  switch(a){
  case 'nav':navigate(k);return
  case 'search':show('Tìm kiếm',finder('global')+'<div id="found">'+searchAll('')+'</div>');$('#global').focus();return
+ case 'loginLab':location.href='dang-nhap.html#cai-dat';return
  case 'settings':settings();return
  case 'profile':profile();return
  case 'close':sheet.close();return

@@ -4,7 +4,7 @@ let db=JSON.parse(localStorage.getItem(KEY)||'null')||fresh()
 localStorage.setItem(KEY,JSON.stringify(db))
 const tabs={home:['house','Tổng quan'],calendar:['calendar-heart','Lịch'],notes:['notebook-pen','Ghi chú'],book:['book-heart','Sổ tay'],board:['globe','Bảng tin']}
 const categories={like:'Sở thích',hate:'Sở ghét',place:'Ăn chơi',gift:'Quà tặng'}
-const types={note:'Ghi chú',...categories,person:'Người thân',event:'Sự kiện'}
+const types={note:'Ghi chú',...categories,person:'Danh bạ',event:'Sự kiện'}
 const kinds={date:['heart','Hẹn hò','pink'],cake:['cake','Sinh nhật','purple'],holiday:['party-popper','Ngày lễ','orange'],love:['calendar-heart','Kỷ niệm','blue'],other:['calendar-days','Khác','mint'],cycle:['droplet','Chu kỳ','pink']}
 const h=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 const icon=(name,n=20)=>`<svg aria-hidden="true" width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${icons[name]||''}</svg>`
@@ -25,6 +25,7 @@ function eventRow(e){
 }
 function categoryCards(){return Object.entries(categories).map(([k,v])=>btn('category:'+k,img(k)+`<span class="info"><b>${v}</b><small>${count(k)} mục</small></span>`,'tile '+k)).join('')}
 function card(item){
+ item=localizedEntry(item)
  if(item.type==="note")return noteCard(item)
  const {type,title,note,address,price,year,phone,relation,id,url}=item
  let meta=type==='person'?[relation,year,phone].filter(Boolean).join(' · '):address||price||''
@@ -38,15 +39,15 @@ function external(item){
 function home(up){
  const days=diff(today,db.start)
  return `<div class="topGrid"><section class="hero ${days>999?"big":""}">
- <div class="bubbles"><i></i><i></i><i></i></div>
+ <div class="glints" aria-hidden="true"><i></i><i></i><i></i><i></i><b>♥</b><b>♥</b></div><div class="bubbles"><i></i><i></i><i></i></div>
  ${btn('profile',`<span class="faces"><img src="${look('boy')}.webp" alt=""><img src="${look('girl')}.webp" alt=""></span><span class="names">${h(db.me)} &amp; ${h(db.her)}</span>${icon('pencil',16)}`,'couple','Sửa hồ sơ hai đứa')}
  <div class="counter"><strong>${days}</strong> <span>ngày bên nhau</span></div>
  <div class="since">${icon('calendar-days',19)} Từ ngày ${fmt(db.start)}</div>
  </section>
- ${miniMonth()}</div>${dock()}<div class="duo">
+ ${miniMonth()}</div>${dock()}<div class="duo">${quickPanel()}
  <section class="panel upcoming">${heading('calendar-heart','Sắp tới',link('nav:calendar','Xem lịch'))}
  <div class="events">${up.slice(0,40).map(eventRow).join('')||empty('Chưa có lịch hẹn sắp tới')}</div></section>
- <section class="panel book">${heading('book-heart','Sổ tay của nàng',link('nav:book','Xem tất cả'))}<div class="tiles">${categoryCards()}</div></section>${quickPanel()}
+ <section class="panel book">${heading('book-heart','Sổ tay của nàng',link('nav:book','Xem tất cả'))}<div class="tiles">${categoryCards()}</div></section>
  </div>
  <section class="recent">${heading('history','Ghi chú gần đây',link('nav:notes','Xem tất cả'))}
  <div class="cards">${db.items.filter(e=>categories[e.type]||e.type==="note").slice(0,12).map(card).join('')||empty('Thêm điều bạn muốn nhớ về nàng')}</div></section>`
@@ -67,7 +68,7 @@ function calendar(){
  ${btn('dateNote',icon('notebook-pen')+' Ghi chú ngày này','soft wide')}<hr>${heading('calendar-clock','Tiếp theo')}${occurrences(db,add(selected,1),add(selected,366)).slice(0,4).map(eventRow).join('')}</section></div>`:
  `<section class="panel">${all.map(e=>eventRow({...e,day:e.date,left:-1})).join('')||empty('Chưa có sự kiện')}</section>`)
 }
-function matches(e,q){return [e.title,e.note,e.address,e.phone,e.relation,e.year].some(v=>v&&String(v).toLowerCase().includes(q.trim().toLowerCase()))}
+function matches(e,q){e=localizedEntry(e);return [e.title,e.note,e.address,e.phone,e.relation,e.year].some(v=>v&&String(v).toLowerCase().includes(q.trim().toLowerCase()))}
 function result(){
  let items=db.items.filter(e=>(page==='people'?e.type==='person'&&(category==='all'||e.relation===category):categories[e.type]&&(category==='all'||e.type===category))&&matches(e,query))
  return items.map(card).join('')||empty(query?'Không tìm thấy kết quả':'Chưa có mục nào. Nhấn Thêm mới để ghi lại nhé!')
@@ -81,7 +82,7 @@ function render(){
  const up=occurrences(db,today,add(today,366)), weekday=['Chủ nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'][dateObj(today).getDay()]
  const nav=Object.entries(tabs).map(([k,[i,t]])=>btn('nav:'+k,icon(i)+t,page===k?'active':'')).join('')
  $('header').innerHTML=`<div class="wrap">${btn('nav:home',img('logo')+'Thương','brand')}<nav>${nav}</nav><div class="actions">${ico('camera','camera','Khung chụp ảnh','camHead')}${ico('search','search','Tìm kiếm')}${ico('alerts','bell','Thông báo',up.some(e=>e.left<=7)&&db.seen!==today?'dot':'')}${btn('settings','<img src="'+look('boy')+'.webp" alt="">','avatar','Cài đặt')}</div></div>`
- $('main').innerHTML=`<div class="intro"><div><h1>${page==='home'?'Chào '+h(db.me)+'! <span>👋</span>':(tabs[page]?.[1]||'Người thân')}</h1>${page==='home'?'<p>'+weekday+', '+ +today.slice(-2)+' tháng '+ +today.slice(5,7)+', '+today.slice(0,4)+'</p>':''}</div>${btn('add',icon('plus',22)+'Thêm mới','primary')}</div><div class="view">${page==='home'?home(up):page==='calendar'?calendar():page==='notes'?notesPage():page==='board'?boardPage():book()}</div>`
+ $('main').innerHTML=`<div class="intro"><div><h1>${page==='home'?'Chào '+h(db.me)+'! <span>👋</span>':(tabs[page]?.[1]||'Danh bạ')}</h1>${page==='home'?'<p>'+weekday+', '+ +today.slice(-2)+' tháng '+ +today.slice(5,7)+', '+today.slice(0,4)+'</p>':''}</div>${btn('add',icon('plus',22)+'Thêm mới','primary')}</div><div class="view">${page==='home'?home(up):page==='calendar'?calendar():page==='notes'?notesPage():page==='board'?boardPage():book()}</div>`
 }
 function show(title,content,cls=''){
  window.releaseCamera?.();window.release3d?.()
@@ -97,7 +98,7 @@ function confirmAction(title,desc,fn,yes='Xóa'){
 }
 function options(rows){return rows.map(([a,i,t,sub])=>btn(a,(i.endsWith('.png')?img(i.split('.')[0]):icon(i,23))+`<span class="info"><b>${t}</b>${sub?'<small>'+sub+'</small>':''}</span>`,'option')).join('')}
 function settings(){
- show('Cài đặt',options([['privacy','lock','Dữ liệu & quyền riêng tư','Chỉ lưu trên trình duyệt này'],['legal','circle-help','Điều khoản & liên hệ','Thông tin bản GitHub Pages'],['persona','user-round','Info'],['profile','heart','Hồ sơ hai đứa',h(db.me)+' &amp; '+h(db.her)],['remind','bell-ring','Nhắc lịch','Trình duyệt, tiện ích và email'],['edit:cycle','droplet','Theo dõi chu kỳ',db.cycle?'Đang bật':'Đang tắt'],['export','download','Sao lưu dữ liệu','Tải bản sao JSON về máy'],['import','upload','Khôi phục dữ liệu','Nhập từ bản sao lưu'],...(db.items.some(e=>e.sample)?[['clear','trash-2','Xóa dữ liệu mẫu','Giữ ngày lễ và các mục bạn đã lưu']]:[])] )+`<p class="hint">Bản Pages không có tài khoản hay đồng bộ. Hãy sao lưu trước khi đổi máy hoặc xóa dữ liệu web. Tệp sao lưu chứa cả các ghi chú riêng tư.</p>`)
+ show('Cài đặt',options([['theme','palette',tr('Giao diện','Appearance'),tr('Màu sắc & hình nền','Colours & background')],['language','languages','Language · Ngôn ngữ',tr('English','Tiếng Việt')],['feedback','message-circle',tr('Góp ý cho Danny','Feedback for Danny'),tr('Liên hệ nhà phát triển','Developer contact')],['privacy','lock','Dữ liệu & quyền riêng tư','Chỉ lưu trên trình duyệt này'],['legal','circle-help','Điều khoản & liên hệ','Thông tin bản GitHub Pages'],['loginLab','key-round','Đăng nhập thử','Mã email, mã mở sổ và liên kết mẫu'],['persona','user-round','Info'],['profile','heart','Hồ sơ hai đứa',h(db.me)+' &amp; '+h(db.her)],['remind','bell-ring','Nhắc lịch','Trình duyệt, tiện ích và email'],['edit:cycle','droplet','Theo dõi chu kỳ',db.cycle?'Đang bật':'Đang tắt'],['export','download','Sao lưu dữ liệu','Tải bản sao JSON về máy'],['import','upload','Khôi phục dữ liệu','Nhập từ bản sao lưu'],...(db.items.some(e=>e.sample)?[['clear','trash-2','Xóa dữ liệu mẫu','Giữ ngày lễ và các mục bạn đã lưu']]:[])] )+`<p class="hint">Bản Pages không có tài khoản hay đồng bộ. Hãy sao lưu trước khi đổi máy hoặc xóa dữ liệu web. Tệp sao lưu chứa cả các ghi chú riêng tư.</p>`)
 }
 function chooser(){
  show('Thêm mới',`<div class="choices">${Object.entries(types).reverse().map(([k,v])=>btn('new:'+k,(k==='note'?icon('notebook-pen',32):k==='event'?icon('calendar-heart',34):img(k))+v,k)).join('')}</div>${btn('edit:cycle',icon('droplet')+' Theo dõi chu kỳ','soft wide')}`)
