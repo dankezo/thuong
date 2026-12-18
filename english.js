@@ -104,12 +104,12 @@ function card(item){
 function external(item){
  let {type,address,url,phone}=item
  let href=url|| (address?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(address):'')
- return href&&/^https?:\/\//i.test(href)?`<a href="${h(href)}" target="_blank" rel="noreferrer">${icon('external-link',16)} ${url?(type==='gift'?'Open link':'View on map'):'Google Maps'}</a>`:phone?`<a href="tel:${h(phone.replace(/[^0-9+]/g,''))}">${icon('phone',16)} Call</a>`:''
+ return href&&/^https?:\/\//i.test(href)?`<a href="${h(href)}" target="_blank" rel="noreferrer">${icon('external-link',16)} ${url?('Open link'):'Google Maps'}</a>`:phone?`<a href="tel:${h(phone.replace(/[^0-9+]/g,''))}">${icon('phone',16)} Call</a>`:''
 }
 function home(up){
  const days=diff(today,db.start)
  return `<div class="topGrid"><section class="hero ${days>999?"big":""}">
- <div class="glints" aria-hidden="true"><i></i><i></i><i></i><i></i><b>♥</b><b>♥</b></div><div class="bubbles"><i></i><i></i><i></i></div>
+ ${coverMarkup()}<div class="glints" aria-hidden="true"><i></i><i></i><i></i><i></i><b>♥</b><b>♥</b></div><div class="bubbles"><i></i><i></i><i></i></div>
  ${btn('profile',`<span class="faces"><img src="${look('boy')}.webp" alt=""><img src="${look('girl')}.webp" alt=""></span><span class="names">${h(db.me)} &amp; ${h(db.her)}</span>${icon('pencil',16)}`,'couple','Edit your profiles')}
  <div class="counter"><strong>${days}</strong> <span>days together</span></div>
  <div class="since">${icon('calendar-days',19)} Since ${fmt(db.start)}</div>
@@ -120,7 +120,7 @@ function home(up){
  <section class="panel book">${heading('book-heart','Her notebook',link('nav:book','View all'))}<div class="tiles">${categoryCards()}</div></section>
  </div>
  <section class="recent">${heading('history','Recent notes',link('nav:notes','View all'))}
- <div class="cards">${db.items.filter(e=>categories[e.type]||e.type==="note").slice(0,12).map(card).join('')||empty('Add something you want to remember about her')}</div></section>`
+ <div class="cards">${db.items.filter(e=>categories[e.type]||e.type==="note").slice(0,12).map(card).join('')||empty('Add something you want to remember about her')}</div></section>${ideas()}`
 }
 function calendar(){
  let start=month+'-01',d=dateObj(start)
@@ -153,6 +153,7 @@ function render(){
  const nav=Object.entries(tabs).map(([k,[i,t]])=>btn('nav:'+k,icon(i)+t,page===k?'active':'')).join('')
  $('header').innerHTML=`<div class="wrap">${btn('nav:home',img('logo')+'Thương','brand')}<nav>${nav}</nav><div class="actions">${ico('camera','camera','Photo guides','camHead')}${ico('search','search','Search')}${ico('alerts','bell','Notifications',up.some(e=>e.left<=7)&&db.seen!==today?'dot':'')}${btn('settings','<img src="'+look('boy')+'.webp" alt="">','avatar','Settings')}</div></div>`
  $('main').innerHTML=`<div class="intro"><div><h1>${page==='home'?'Hi '+h(db.me)+'! <span>👋</span>':(tabs[page]?.[1]||'Contacts')}</h1>${page==='home'?'<p>'+dateObj(today).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'})+'</p>':''}</div>${btn('add',icon('plus',22)+'Add new','primary')}</div><div class="view">${page==='home'?home(up):page==='calendar'?calendar():page==='notes'?notesPage():page==='board'?boardPage():book()}</div>`
+ updateCover()
 }
 function show(title,content,cls=''){
  window.releaseCamera?.();window.release3d?.()
@@ -215,7 +216,7 @@ function edit(type,id,fromDay){
  if(cycle)title=db.cycle?'Edit cycle':'Add cycle'
  if(ann)title='Our anniversary'
  if(old.sample)body+='<p class="hint">Saving a sample turns it into a personal entry.</p>'
- const names={event:'Event name',like:'What does she like?',hate:'What does she dislike?',place:'Place name',gift:'Gift name',person:'Full name'}
+ const names={event:'Event name',like:'What does she like?',hate:'What does she dislike?',place:'Place or activity',gift:'Gift name',person:'Full name'}
  body+=field(names[type],'title',old.title||(cycle?'Estimated period':''),'text','required maxlength="100" autofocus')
  if(type==='event'){
  if(!cycle&&!ann)body+=select('Event type','kind',Object.fromEntries(Object.entries(kinds).filter(([k])=>k!=='cycle').map(([k,v])=>[k,v[1]])),old.kind||'date')
@@ -776,7 +777,7 @@ document.addEventListener('click',e=>{
  if(a==='privacy')show('On-device data','<p>The GitHub Pages demo uses sample data and saves changes in this browser. No real login or sync. Avoid entering personal information, especially health details or phone numbers.</p>'+legalLinks+btn('export','Back up notebook','soft wide')+btn('eraseLocal',icon('trash-2')+'Clear local data','soft wide'))
  if(a==='eraseLocal')confirmAction('Clear data on this device?','Clears the notebook, demo feed and preferences. Downloads, backups, Gmail tasks and other devices remain intact. Sample entries will reappear.',()=>{
  if(extensionHere)postSchedule([])
- localStorage.removeItem(prefKey);sessionStorage.removeItem(prefKey);localStorage.removeItem(KEY);localStorage.removeItem(boardKey);sessionStorage.removeItem('thuong-login-lab-v1')
+ localStorage.removeItem(coverStorage());localStorage.removeItem(prefKey);sessionStorage.removeItem(prefKey);localStorage.removeItem(KEY);localStorage.removeItem(boardKey);sessionStorage.removeItem('thuong-login-lab-v1')
  setTimeout(()=>location.reload(),180)
  })
 })

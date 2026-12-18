@@ -1,0 +1,32 @@
+// Newest first. Keep a unique, permanent id for each story.
+// Text pairs contain Vietnamese and English. Links are optional.
+const weekly=[
+ {id:'just-because',art:'gift',kind:'gift',label:['Chuyện nhỏ','Small gestures'],
+ title:['Một món quà chẳng nhân dịp gì','A little gift, just because'],
+ body:[['Lần tới ghé tiệm bánh, thử mua thêm chiếc bánh nàng từng ngắm. Kẹp một mẩu giấy viết tay “Hôm nay anh đi ngang, tự nhiên nhớ em.”','Next time you pass the bakery, pick up that pastry she noticed. Slip in a note saying “I walked past and thought of you.”'],
+ ['Trong một thí nghiệm, sinh viên tưởng tượng mình gửi hoặc nhận một món quà nhỏ. Nhóm người gửi dự đoán mức trân trọng thấp hơn điểm nhóm người nhận tự chấm.','In one experiment, students imagined sending or receiving a small gift. Senders predicted less appreciation than recipients reported.']],
+ chart:{max:7,values:[5.72,6.32],labels:[['Người gửi dự đoán','Senders predicted'],['Người nhận tự chấm','Recipients reported']],caption:['Điểm trân trọng trung bình trên thang 1–7, tình huống giả định. Nghiên cứu không dành riêng cho các cặp yêu nhau.','Mean appreciation on a 1–7 scale in a hypothetical scenario. The study was not specific to couples.']},
+ links:[['Liu et al. · Experiment 4b, p. 10','https://www.apa.org/pubs/journals/releases/psp-pspi0000402.pdf#page=10']]},
+ {id:'clay-date',art:'clay',kind:'place',label:['Hà Nội','Hanoi'],
+ title:['Cuối tuần đi nặn gốm nhé?','A clay date this weekend?'],
+ body:[['Mỗi đứa nặn một chiếc đĩa đựng món đồ người kia hay để quên. Giấu một ký hiệu riêng dưới đáy, tới lúc nhận gốm mới bật mí.','Make a tiny dish for the thing your partner always misplaces. Hide a symbol on the bottom and reveal it when you collect the pottery.'],
+ ['Nếu ở Hà Nội, thử xem lịch nặn tay của Vietclay. Hỏi trước phí nung, ngày nhận và cách gửi đồ về nhà.','In Hanoi, check Vietclay’s hand-building sessions. Ask about firing fees, pickup dates and delivery.']],
+ links:[['Vietclay · Hà Nội','https://vietclay.com/workshop-lam-gom-nan-tay']]},
+ {id:'duo-booth',art:95,label:['Yêu xa','Long distance'],
+ title:['Hai máy, chung một dải ảnh','Two cameras, one photo strip'],
+ body:[['Mở LensBooth, chọn Duo Booth rồi gửi riêng đường dẫn mời cho nàng. Mỗi người dùng máy của mình, cùng đếm ngược để chụp.','Open LensBooth, choose Duo Booth and send her the invite privately. Use separate devices with one shared countdown.'],
+ ['Chụp thử ba tấm nhé. Nhìn sang nhau, ghép hai nửa trái tim, rồi bắt chước biểu cảm của người kia. Chỉ cấp quyền camera trên trang ngoài khi cả hai đồng ý.','Try three shots. Look at each other, make two halves of a heart, then copy each other’s expressions. Only allow camera access on the external site if you both agree.']],
+ links:[['LensBooth · Duo Booth','https://lensbooth.app/booth']]},
+ {id:'duet',art:'game',label:['Trò hai người','Two-player game'],
+ title:['Một từ thôi, em đoán được không?','Can you guess from one word?'],
+ body:[['Thử Codenames Duet. Tạo phòng, chọn Duet rồi gửi đường dẫn cho nàng. Hai đứa cùng một đội, lần lượt gợi ý bằng một từ và một con số để tìm các ô đúng.','Try Codenames Duet. Create a room, select Duet and share the link. Play on the same team and take turns giving a word and a number to find the right cards.'],['Chơi xong, kể nhau nghe vì sao lại chọn từ khó hiểu nhất ván. Đôi khi đoạn này vui hơn cả lúc thắng.','Afterwards, explain your most baffling clue to each other. Sometimes that part beats winning.']],
+ links:[['Codenames · Duet','https://www.codenamesgame.com/play-online']]},
+ {id:'seven-minutes',art:84,label:['Nghiên cứu','Research'],
+ title:['Thử điều mới trong 7 phút','Try something new in 7 minutes'],
+ body:[['Trong ba thí nghiệm, các cặp cùng làm một nhiệm vụ mới lạ, hào hứng trong 7 phút báo cáo mức cải thiện chất lượng mối quan hệ ngay sau hoạt động cao hơn nhóm làm nhiệm vụ quen thuộc.','In three experiments, couples doing a novel, exciting task for seven minutes reported a larger immediate improvement in relationship quality than those doing a mundane task.'],
+ ['Thử ở nhà bằng cách cùng vẽ một con mèo, mỗi người cầm một đầu bút. Đây là trò Danny gợi ý. Nghiên cứu không khẳng định bảy phút là công thức lâu dài.','At home, try drawing a cat while holding opposite ends of one pen. This is Danny’s own idea. The study does not establish a lasting seven-minute formula.']],
+ links:[['Aron et al. (2000) · PubMed','https://pubmed.ncbi.nlm.nih.gov/10707334/']]},
+ {id:'colour-walk',art:66,label:['Dạo phố','City walk'],
+ title:['Săn một màu trong phố','A colour hunt in the city'],
+ body:[['Trước khi ra đường, nàng chọn một màu. Trong 20 phút đi bộ, mỗi người chụp ba thứ có màu đó. Đến quán nước mới được mở ảnh cho nhau xem.','Before heading out, let her choose a colour. Take a 20-minute walk and photograph three things in that colour. Wait until you stop for a drink to compare.'],['Chọn tấm hai đứa thích nhất rồi lấy làm hình nền Thương cho tuần tới.','Pick your favourite shot and use it as next week’s Thương background.']]}
+]

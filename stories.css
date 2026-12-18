@@ -1,0 +1,45 @@
+.ideaArrows,.storyIntro,.storyRow,.storyCard,.ideaPhoto{display:flex;align-items:center}
+.ideas .heading{margin-bottom:6px}
+.storyRow{gap:10px;scroll-snap-type:x mandatory;overflow:auto;padding:4px 2px 12px;scrollbar-width:thin;scrollbar-color:var(--border) transparent}
+.storyCard{flex:0 0 calc((100% - 30px)/4);gap:12px;justify-content:flex-start;padding:9px 13px 9px 9px;border:1px solid var(--border);background:white;box-shadow:var(--shadow);border-radius:24px;text-align:left;scroll-snap-align:start;white-space:normal}
+.storyCard b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:1rem;line-height:1.28;height:2.56em;margin-top:3px}
+.storyCard small,.storyIntro small{color:var(--blue);font-weight:850}
+.ideaPhoto{border-radius:17px;width:74px;height:80px;flex:none;object-fit:cover;justify-content:center;overflow:hidden;position:relative}
+.giftArt{background:linear-gradient(150deg,#ffdfed,#fff4f0)}.giftArt img{width:80%;transform:rotate(-9deg)}
+.clayArt{background:linear-gradient(155deg,#fff2bf,#fdd1b2)}.clayArt svg{width:100%;height:auto}
+.gameArt{background:linear-gradient(135deg,#8d7efa,#4645bf)}
+.gameArt i{display:grid;place-items:center;position:absolute;left:14%;width:39%;height:55%;border-radius:7px;transform:rotate(-14deg);color:#4c4ab3;background:white;font-size:1.3rem;box-shadow:1px 4px 8px #25208855}
+.gameArt i+i{left:47%;top:29%;color:#f05484;transform:rotate(16deg)}
+.storyIntro{gap:15px;margin:5px 0 15px}.storyIntro h2{font-size:1.32rem;line-height:1.22;margin-top:4px}
+.story p{line-height:1.56}
+.story a{display:block;color:var(--blue);font-weight:850;font-size:.93rem;margin:14px 0}
+.story>.buttons{justify-content:space-between;margin-top:19px}
+.research{padding:15px;border-radius:18px;margin:16px 0;background:var(--wash,#eff5ff);font-size:.91rem}
+.research b{float:right}
+.research span{display:block;margin:5px 0 10px;height:10px;border-radius:10px;background:white}
+.research i{background:#83bafe;height:100%;border-radius:inherit;display:block;animation:fillbar .85s ease both;transform-origin:left}
+.research span:nth-of-type(2) i{background:var(--blue);animation-delay:.13s}
+.research figcaption{font-size:.82rem}
+@keyframes fillbar{from{transform:scaleX(0)}}
+.fireworks,.milestone{position:fixed;pointer-events:none;z-index:19}
+.fireworks{inset:0;width:100%;height:100%}
+.milestone{left:50%;transform:translateX(-50%);top:14%;padding:12px 21px;white-space:nowrap;font-size:1.09rem;font-weight:900;background:#fffffff5;box-shadow:0 10px 24px #12429c33;border-radius:32px;animation:congrats 3.6s both}
+@keyframes congrats{0%,100%{opacity:0;scale:.86}15%,85%{opacity:1;scale:1}}
+.hero button.editCover{position:absolute;right:14px;top:14px;width:36px;height:36px;color:white;border:1px solid #ffffff9d;background:#13559d47;backdrop-filter:blur(8px);z-index:1}
+.hero:has(.coverPhoto){background:#3a84cb}
+.hero:has(.coverPhoto) :is(.glints,.bubbles){display:none}
+.hero .coverPhoto,.cropBox img{max-width:none;max-height:none;position:absolute;pointer-events:none}
+.hero .coverPhoto{z-index:-2}
+.hero.hero:has(.coverPhoto):before,html[data-skin] .hero:has(.coverPhoto):before,.cropBox:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#071b40a1,transparent 73%)}
+.coverEditor{width:min(95vw,620px)}
+.editPhoto{display:grid;gap:17px}
+.editPhoto .buttons{margin:0}
+.cropBox{position:relative;border-radius:20px;overflow:hidden;isolation:isolate;touch-action:none;user-select:none;background:#2385ff url(sky.webp) right center/cover}
+.cropBox.cropping{cursor:grab}.cropBox.cropping:active{cursor:grabbing}
+.cropBox img{z-index:-2}.cropBox:before{z-index:-1}
+.cropBox div{display:flex;height:100%;justify-content:center;flex-direction:column;align-items:flex-start;color:white;padding:0 5%;font-size:.95rem;font-weight:900;text-shadow:0 2px 6px #122d4d55}
+.cropBox strong{font-size:clamp(2rem,10vw,3.4rem);line-height:1.12}
+#zoomCover{accent-color:var(--blue);padding:0;min-height:30px}
+@media(max-width:1100px){.storyCard{flex-basis:calc((100% - 20px)/3)}}
+@media(max-width:850px){.storyCard{flex-basis:calc((100% - 10px)/2)}}
+@media(max-width:610px){.storyCard{flex-basis:min(83%,300px)}.hero button.editCover{width:31px;height:31px;top:10px;right:10px}.hero button.editCover svg{width:17px}.story>.buttons button{font-size:.9rem;padding:10px;gap:5px}.editPhoto .choicesBg button{font-size:.85rem;padding:8px}.storyRow{scrollbar-width:none}}

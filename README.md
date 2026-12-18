@@ -30,3 +30,7 @@ Các tệp Lucide.txt, Nunito.txt, Three.txt và Meshoptimizer.txt chứa giấy
 Chọn ảnh đại diện để đổi ngôn ngữ, màu và nền hoặc [góp ý](https://dankezo.github.io/thuong/#feedback) bằng ứng dụng email. Giao diện và ảnh nền lưu riêng trên trình duyệt, không đưa vào bản xuất sổ tay. Ngôn ngữ mặc định là tiếng Việt. Các văn bản pháp lý bằng tiếng Việt.
 
 MediaPipe Tasks Vision và mô hình Selfie Segmenter của Google nằm trong vision, kèm LICENSE và NOTICE. Biểu tượng dịch vụ đăng nhập dùng Simple Icons, xem Simple-Icons.txt.
+
+## Gợi ý từ Danny
+
+Để cập nhật hằng tuần, sửa [weekly.js](https://github.com/dankezo/thuong/edit/main/weekly.js). Sao chép một mục có cấu trúc phù hợp lên đầu danh sách, dùng id mới và điền từng cặp nội dung tiếng Việt, tiếng Anh. Kiểm tra liên kết và số liệu trước khi commit. Các bài cũ vẫn có thể giữ nguyên. Không đặt thông tin cá nhân, khóa API hoặc mã bí mật trong tệp. Chỉ người có quyền sửa kho mới có thể đăng. Gợi ý không có phiếu hay bình luận. Bản người đọc lưu vào sổ là một bản sao riêng.

@@ -34,12 +34,12 @@ function card(item){
 function external(item){
  let {type,address,url,phone}=item
  let href=url|| (address?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(address):'')
- return href&&/^https?:\/\//i.test(href)?`<a href="${h(href)}" target="_blank" rel="noreferrer">${icon('external-link',16)} ${url?(type==='gift'?'Xem liên kết':'Mở địa điểm'):'Google Maps'}</a>`:phone?`<a href="tel:${h(phone.replace(/[^0-9+]/g,''))}">${icon('phone',16)} Gọi điện</a>`:''
+ return href&&/^https?:\/\//i.test(href)?`<a href="${h(href)}" target="_blank" rel="noreferrer">${icon('external-link',16)} ${url?('Xem liên kết'):'Google Maps'}</a>`:phone?`<a href="tel:${h(phone.replace(/[^0-9+]/g,''))}">${icon('phone',16)} Gọi điện</a>`:''
 }
 function home(up){
  const days=diff(today,db.start)
  return `<div class="topGrid"><section class="hero ${days>999?"big":""}">
- <div class="glints" aria-hidden="true"><i></i><i></i><i></i><i></i><b>♥</b><b>♥</b></div><div class="bubbles"><i></i><i></i><i></i></div>
+ ${coverMarkup()}<div class="glints" aria-hidden="true"><i></i><i></i><i></i><i></i><b>♥</b><b>♥</b></div><div class="bubbles"><i></i><i></i><i></i></div>
  ${btn('profile',`<span class="faces"><img src="${look('boy')}.webp" alt=""><img src="${look('girl')}.webp" alt=""></span><span class="names">${h(db.me)} &amp; ${h(db.her)}</span>${icon('pencil',16)}`,'couple','Sửa hồ sơ hai đứa')}
  <div class="counter"><strong>${days}</strong> <span>ngày bên nhau</span></div>
  <div class="since">${icon('calendar-days',19)} Từ ngày ${fmt(db.start)}</div>
@@ -50,7 +50,7 @@ function home(up){
  <section class="panel book">${heading('book-heart','Sổ tay của nàng',link('nav:book','Xem tất cả'))}<div class="tiles">${categoryCards()}</div></section>
  </div>
  <section class="recent">${heading('history','Ghi chú gần đây',link('nav:notes','Xem tất cả'))}
- <div class="cards">${db.items.filter(e=>categories[e.type]||e.type==="note").slice(0,12).map(card).join('')||empty('Thêm điều bạn muốn nhớ về nàng')}</div></section>`
+ <div class="cards">${db.items.filter(e=>categories[e.type]||e.type==="note").slice(0,12).map(card).join('')||empty('Thêm điều bạn muốn nhớ về nàng')}</div></section>${ideas()}`
 }
 function calendar(){
  let start=month+'-01',d=dateObj(start)
@@ -83,6 +83,7 @@ function render(){
  const nav=Object.entries(tabs).map(([k,[i,t]])=>btn('nav:'+k,icon(i)+t,page===k?'active':'')).join('')
  $('header').innerHTML=`<div class="wrap">${btn('nav:home',img('logo')+'Thương','brand')}<nav>${nav}</nav><div class="actions">${ico('camera','camera','Khung chụp ảnh','camHead')}${ico('search','search','Tìm kiếm')}${ico('alerts','bell','Thông báo',up.some(e=>e.left<=7)&&db.seen!==today?'dot':'')}${btn('settings','<img src="'+look('boy')+'.webp" alt="">','avatar','Cài đặt')}</div></div>`
  $('main').innerHTML=`<div class="intro"><div><h1>${page==='home'?'Chào '+h(db.me)+'! <span>👋</span>':(tabs[page]?.[1]||'Danh bạ')}</h1>${page==='home'?'<p>'+weekday+', '+ +today.slice(-2)+' tháng '+ +today.slice(5,7)+', '+today.slice(0,4)+'</p>':''}</div>${btn('add',icon('plus',22)+'Thêm mới','primary')}</div><div class="view">${page==='home'?home(up):page==='calendar'?calendar():page==='notes'?notesPage():page==='board'?boardPage():book()}</div>`
+ updateCover()
 }
 function show(title,content,cls=''){
  window.releaseCamera?.();window.release3d?.()

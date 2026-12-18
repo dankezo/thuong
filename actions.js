@@ -34,7 +34,7 @@ function edit(type,id,fromDay){
  if(cycle)title=db.cycle?'Chỉnh chu kỳ':'Thêm chu kỳ'
  if(ann)title='Kỷ niệm ngày yêu'
  if(old.sample)body+='<p class="hint">Mục mẫu sẽ thành mục cá nhân khi bạn lưu.</p>'
- const names={event:'Tên sự kiện',like:'Nàng thích gì?',hate:'Nàng không thích gì?',place:'Tên quán',gift:'Tên món quà',person:'Họ và tên'}
+ const names={event:'Tên sự kiện',like:'Nàng thích gì?',hate:'Nàng không thích gì?',place:'Tên địa điểm / hoạt động',gift:'Tên món quà',person:'Họ và tên'}
  body+=field(names[type],'title',old.title||(cycle?'Kỳ kinh dự kiến':''),'text','required maxlength="100" autofocus')
  if(type==='event'){
  if(!cycle&&!ann)body+=select('Loại sự kiện','kind',Object.fromEntries(Object.entries(kinds).filter(([k])=>k!=='cycle').map(([k,v])=>[k,v[1]])),old.kind||'date')

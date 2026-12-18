@@ -20,6 +20,7 @@ if(loginDemo){
  }
 }
 const sourceFiles=loginDemo?[english?'signin-en':'signin']:english?['english','appearance']:['dates','app','actions','calendar','plus','camera','online','appearance']
+if(!loginDemo)sourceFiles.unshift('weekly','stories','cover')
 for(let name of sourceFiles){
  let script=document.createElement('script');script.async=false;script.src=name+'.js';document.head.append(script)
 }
